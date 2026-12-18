@@ -1,0 +1,26 @@
+{
+  "request": "GET /api/admin/lexicons/stats",
+  "signed_in_as": "local admin",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "response": {
+    "data": {
+      "stats": {
+        "current_lexicon": {
+          "en": 2459,
+          "es": 1131,
+          "pt": 976
+        },
+        "expansion_available": {
+          "slang_words": 652,
+          "vocabulary_en": 601,
+          "vocabulary_es": 267,
+          "vocabulary_pt": 303
+        },
+        "total_current": 4566,
+        "total_expansion_available": 1823
+      }
+    },
+    "ok": true
+  }
+}

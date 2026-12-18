@@ -1,0 +1,1138 @@
+{
+  "request": "GET /api/admin/feedback",
+  "signed_in_as": "local admin",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "Same nesting problem: the admin page reads feedback and count at the top level.",
+  "response": {
+    "data": [
+      {
+        "analysis_json": {
+          "analysis": [
+            {
+              "emoji": "😡",
+              "id": "anger",
+              "label": "Anger",
+              "labelLocalized": "Ira",
+              "mixture": 0.255555,
+              "score": 2.8286,
+              "scoreDisplay": "2.829"
+            },
+            {
+              "emoji": "🤢",
+              "id": "disgust",
+              "label": "Disgust",
+              "labelLocalized": "Asco",
+              "mixture": 0.042593,
+              "score": 0.4714,
+              "scoreDisplay": "0.471"
+            },
+            {
+              "emoji": "😨",
+              "id": "fear",
+              "label": "Fear",
+              "labelLocalized": "Miedo",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "🥲",
+              "id": "joy",
+              "label": "Joy",
+              "labelLocalized": "Alegría",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😢",
+              "id": "sadness",
+              "label": "Sadness",
+              "labelLocalized": "Tristeza",
+              "mixture": 0.05297,
+              "score": 0.5863,
+              "scoreDisplay": "0.586"
+            },
+            {
+              "emoji": "💔",
+              "id": "passion",
+              "label": "Passion",
+              "labelLocalized": "Pasión",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😲",
+              "id": "surprise",
+              "label": "Surprise",
+              "labelLocalized": "Sorpresa",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            }
+          ],
+          "coreMixture": [
+            {
+              "emoji": "😡",
+              "id": "anger",
+              "label": "Anger",
+              "labelLocalized": "Ira",
+              "percent": 25.556,
+              "percentDisplay": "25.6"
+            },
+            {
+              "emoji": "🤢",
+              "id": "disgust",
+              "label": "Disgust",
+              "labelLocalized": "Asco",
+              "percent": 4.259,
+              "percentDisplay": "4.3"
+            },
+            {
+              "emoji": "😨",
+              "id": "fear",
+              "label": "Fear",
+              "labelLocalized": "Miedo",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "🥲",
+              "id": "joy",
+              "label": "Joy",
+              "labelLocalized": "Alegría",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😢",
+              "id": "sadness",
+              "label": "Sadness",
+              "labelLocalized": "Tristeza",
+              "percent": 5.297,
+              "percentDisplay": "5.3"
+            },
+            {
+              "emoji": "💔",
+              "id": "passion",
+              "label": "Passion",
+              "labelLocalized": "Pasión",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😲",
+              "id": "surprise",
+              "label": "Surprise",
+              "labelLocalized": "Sorpresa",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            }
+          ],
+          "emotionOrder": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "passion",
+            "surprise"
+          ],
+          "languageGuess": {
+            "en": 0,
+            "es": 0.8571428571428571,
+            "pt": 0.14285714285714285,
+            "unknown": 0
+          },
+          "locale": "es",
+          "meta": {
+            "allcaps_count": 0,
+            "certainty_count": 0,
+            "certainty_score": 0,
+            "code_switch_score": 0,
+            "darkness": 0.3,
+            "dialect_confidence": 0,
+            "dialect_label": "unknown",
+            "dialect_scores": {},
+            "domain": "web",
+            "ellipsis_count": 0,
+            "elongated_count": 0,
+            "emoji_token_count": 0,
+            "emoticon_hits_total": 0,
+            "emotion_levels": {
+              "anger": "frustrated",
+              "disgust": "none",
+              "fear": "none",
+              "joy": "none",
+              "passion": "none",
+              "sadness": "down",
+              "surprise": "none"
+            },
+            "emotional_density": 0.2776,
+            "emotional_entropy_bits": 1.1144,
+            "exclamation_count": 0,
+            "feedback_patterns_active": 6,
+            "global_intensity": 0.3511,
+            "global_intensity_base": 0.3848,
+            "hedging_softening_applied": false,
+            "intensity_band": "moderate",
+            "lang_token_counts": {
+              "en": 0,
+              "es": 1,
+              "pt": 1
+            },
+            "max_emotion_intensity": 0.2556,
+            "narrative_distance": 0,
+            "narrative_focus": "neutral",
+            "negative_intensity": 0.3511,
+            "net_certainty": -0.25,
+            "neutral": false,
+            "other_focus_score": 0,
+            "other_pronoun_count": 0,
+            "phrase_hits_total": 0,
+            "positive_intensity": 0,
+            "prev_context_used": false,
+            "primary_language": "es",
+            "profanity_count": 0,
+            "question_count": 0,
+            "rhetorical_score": 0,
+            "self_focus_score": 0.333,
+            "self_pronoun_count": 1,
+            "speaker_target": "mixed",
+            "strong_emoji_count": 0,
+            "temporal_cues": {
+              "persist": 0,
+              "resolve": 0,
+              "worsen": 0
+            },
+            "threat_level": "none",
+            "total_strength": 3.8863,
+            "truncated_to_max_words": false,
+            "uncertainty_count": 1,
+            "uncertainty_score": 0.25,
+            "valence_normalized": -1,
+            "valence_raw": -0.3511,
+            "word_count_alpha": 14,
+            "word_count_effective": 14
+          },
+          "metrics": {
+            "arousal": 0,
+            "certainty": 0,
+            "confidence": 0.809,
+            "globalIntensity": 0.3511,
+            "humor": 0,
+            "mixtureProfile": {
+              "dominantStrength": 0.7278,
+              "entropy": 1.1144,
+              "mixtureType": "mostly_single",
+              "secondaryStrength": 0.1509
+            },
+            "negativeIntensity": 0.3511,
+            "neutralIntensity": 0,
+            "positiveIntensity": 0,
+            "sarcasm": 0,
+            "uncertainty": 0
+          },
+          "results": {
+            "current": {
+              "emoji": "😡",
+              "emotionId": "anger",
+              "intensityBucket": "low",
+              "label": "Anger",
+              "labelLocalized": "Ira",
+              "mixtureSummaryKind": "single",
+              "nuancedLabel": "Frustrated",
+              "nuancedLabelLocalized": "Frustrado",
+              "percent": 25.556,
+              "percentDisplay": "25.6",
+              "score": 2.8286,
+              "scoreDisplay": "2.829",
+              "type": "current"
+            },
+            "dominant": {
+              "emoji": "😡",
+              "emotionId": "anger",
+              "intensityBucket": null,
+              "label": "Anger",
+              "labelLocalized": "Ira",
+              "nuancedLabel": "Anger",
+              "nuancedLabelLocalized": "Ira",
+              "percent": 25.556,
+              "percentDisplay": "25.6",
+              "score": 2.8286,
+              "scoreDisplay": "2.829",
+              "type": "dominant"
+            }
+          },
+          "risk": {
+            "hotline": {
+              "label": "Línea 988 de Suicidio y Crisis",
+              "notes": "Llama o envía un mensaje al 988, o usa el chat en línea si está disponible.",
+              "number": "988",
+              "regionCode": "US",
+              "regionName": "Estados Unidos",
+              "url": "https://988lifeline.org"
+            },
+            "level": "none",
+            "reason": "",
+            "score": 0
+          },
+          "text": "Estoy muy enojada porque cancelaron mi vuelo otra vez y nadie nos dio explicaciones."
+        },
+        "created_at": "Fri, 18 Dec 2026 22:39:02 GMT",
+        "entry_text": "Estoy muy enojada porque cancelaron mi vuelo otra vez y nadie nos dio explicaciones.",
+        "feedback_text": "Más que frustrada, estaba cansada.",
+        "id": 4
+      },
+      {
+        "analysis_json": {
+          "analysis": [
+            {
+              "emoji": "😐",
+              "id": "anger",
+              "label": "Anger",
+              "labelLocalized": "Anger",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😐",
+              "id": "disgust",
+              "label": "Disgust",
+              "labelLocalized": "Disgust",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😐",
+              "id": "fear",
+              "label": "Fear",
+              "labelLocalized": "Fear",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😐",
+              "id": "joy",
+              "label": "Joy",
+              "labelLocalized": "Joy",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😐",
+              "id": "sadness",
+              "label": "Sadness",
+              "labelLocalized": "Sadness",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😐",
+              "id": "passion",
+              "label": "Passion",
+              "labelLocalized": "Passion",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😐",
+              "id": "surprise",
+              "label": "Surprise",
+              "labelLocalized": "Surprise",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            }
+          ],
+          "coreMixture": [
+            {
+              "emoji": "😐",
+              "id": "anger",
+              "label": "Anger",
+              "labelLocalized": "Anger",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😐",
+              "id": "disgust",
+              "label": "Disgust",
+              "labelLocalized": "Disgust",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😐",
+              "id": "fear",
+              "label": "Fear",
+              "labelLocalized": "Fear",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😐",
+              "id": "joy",
+              "label": "Joy",
+              "labelLocalized": "Joy",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😐",
+              "id": "sadness",
+              "label": "Sadness",
+              "labelLocalized": "Sadness",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😐",
+              "id": "passion",
+              "label": "Passion",
+              "labelLocalized": "Passion",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😐",
+              "id": "surprise",
+              "label": "Surprise",
+              "labelLocalized": "Surprise",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            }
+          ],
+          "emotionOrder": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "passion",
+            "surprise"
+          ],
+          "languageGuess": {
+            "en": 1,
+            "es": 0,
+            "pt": 0,
+            "unknown": 0
+          },
+          "locale": "en",
+          "meta": {
+            "allcaps_count": 0,
+            "certainty_count": 0,
+            "certainty_score": 0,
+            "code_switch_score": 0,
+            "darkness": 0.24,
+            "dialect_confidence": 0,
+            "dialect_label": "unknown",
+            "dialect_scores": {},
+            "domain": "web",
+            "ellipsis_count": 0,
+            "elongated_count": 0,
+            "emoji_token_count": 0,
+            "emoticon_hits_total": 0,
+            "emotion_levels": {
+              "anger": "none",
+              "disgust": "none",
+              "fear": "none",
+              "joy": "none",
+              "passion": "none",
+              "sadness": "none",
+              "surprise": "none"
+            },
+            "emotional_density": 0,
+            "emotional_entropy_bits": 2.8074,
+            "exclamation_count": 0,
+            "feedback_patterns_active": 6,
+            "global_intensity": 0,
+            "global_intensity_base": 0,
+            "hedging_softening_applied": false,
+            "intensity_band": "very_low",
+            "lang_token_counts": {
+              "en": 0,
+              "es": 0,
+              "pt": 0
+            },
+            "max_emotion_intensity": 0,
+            "narrative_distance": 0,
+            "narrative_focus": "neutral",
+            "negative_intensity": 0,
+            "net_certainty": 0,
+            "neutral": true,
+            "other_focus_score": 0,
+            "other_pronoun_count": 0,
+            "phrase_hits_total": 0,
+            "positive_intensity": 0,
+            "prev_context_used": false,
+            "primary_language": "en",
+            "profanity_count": 0,
+            "question_count": 0,
+            "rhetorical_score": 0,
+            "self_focus_score": 0,
+            "self_pronoun_count": 0,
+            "speaker_target": "mixed",
+            "strong_emoji_count": 0,
+            "temporal_cues": {
+              "persist": 0,
+              "resolve": 0,
+              "worsen": 0
+            },
+            "threat_level": "none",
+            "total_strength": 0,
+            "truncated_to_max_words": false,
+            "uncertainty_count": 0,
+            "uncertainty_score": 0,
+            "valence_normalized": 0,
+            "valence_raw": 0,
+            "word_count_alpha": 7,
+            "word_count_effective": 7
+          },
+          "metrics": {
+            "arousal": 0,
+            "confidence": 0.381,
+            "humor": 0,
+            "mixtureProfile": {
+              "dominantStrength": 0,
+              "entropy": 0,
+              "mixtureType": "undefined",
+              "secondaryStrength": 0
+            },
+            "sarcasm": 0.2
+          },
+          "results": {
+            "current": {
+              "emoji": "😐",
+              "emotionId": "neutral",
+              "intensityBucket": null,
+              "label": "neutral",
+              "labelLocalized": "neutral",
+              "mixtureSummaryKind": "single",
+              "nuancedLabel": "neutral",
+              "nuancedLabelLocalized": "neutral",
+              "percent": 0,
+              "percentDisplay": "0.0",
+              "score": 0,
+              "scoreDisplay": "0.000",
+              "type": "current"
+            },
+            "dominant": {
+              "emoji": "😐",
+              "emotionId": "neutral",
+              "intensityBucket": null,
+              "label": "neutral",
+              "labelLocalized": "neutral",
+              "nuancedLabel": "neutral",
+              "nuancedLabelLocalized": "neutral",
+              "percent": 0,
+              "percentDisplay": "0.0",
+              "score": 0,
+              "scoreDisplay": "0.000",
+              "type": "dominant"
+            }
+          },
+          "risk": {
+            "hotline": {
+              "label": "988 Suicide & Crisis Lifeline",
+              "notes": "Call or text 988, or use online chat if available in your area.",
+              "number": "988",
+              "regionCode": "US",
+              "regionName": "United States",
+              "url": "https://988lifeline.org"
+            },
+            "level": "none",
+            "reason": "",
+            "score": 0
+          },
+          "text": "The table is next to the window."
+        },
+        "created_at": "Fri, 18 Dec 2026 22:39:02 GMT",
+        "entry_text": "The table is next to the window.",
+        "feedback_text": "Neutral makes sense here. This was just a test sentence.",
+        "id": 3
+      },
+      {
+        "analysis_json": {
+          "analysis": [
+            {
+              "emoji": "🤬",
+              "id": "anger",
+              "label": "Anger",
+              "labelLocalized": "Anger",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "🤮",
+              "id": "disgust",
+              "label": "Disgust",
+              "labelLocalized": "Disgust",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😱",
+              "id": "fear",
+              "label": "Fear",
+              "labelLocalized": "Fear",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😄",
+              "id": "joy",
+              "label": "Joy",
+              "labelLocalized": "Joy",
+              "mixture": 0.680558,
+              "score": 6.6124,
+              "scoreDisplay": "6.612"
+            },
+            {
+              "emoji": "😭",
+              "id": "sadness",
+              "label": "Sadness",
+              "labelLocalized": "Sadness",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "🥰",
+              "id": "passion",
+              "label": "Passion",
+              "labelLocalized": "Passion",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😱",
+              "id": "surprise",
+              "label": "Surprise",
+              "labelLocalized": "Surprise",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            }
+          ],
+          "coreMixture": [
+            {
+              "emoji": "🤬",
+              "id": "anger",
+              "label": "Anger",
+              "labelLocalized": "Anger",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "🤮",
+              "id": "disgust",
+              "label": "Disgust",
+              "labelLocalized": "Disgust",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😱",
+              "id": "fear",
+              "label": "Fear",
+              "labelLocalized": "Fear",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😄",
+              "id": "joy",
+              "label": "Joy",
+              "labelLocalized": "Joy",
+              "percent": 68.056,
+              "percentDisplay": "68.1"
+            },
+            {
+              "emoji": "😭",
+              "id": "sadness",
+              "label": "Sadness",
+              "labelLocalized": "Sadness",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "🥰",
+              "id": "passion",
+              "label": "Passion",
+              "labelLocalized": "Passion",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😱",
+              "id": "surprise",
+              "label": "Surprise",
+              "labelLocalized": "Surprise",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            }
+          ],
+          "emotionOrder": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "passion",
+            "surprise"
+          ],
+          "languageGuess": {
+            "en": 1,
+            "es": 0,
+            "pt": 0,
+            "unknown": 0
+          },
+          "locale": "en",
+          "meta": {
+            "allcaps_count": 3,
+            "certainty_count": 0,
+            "certainty_score": 0.6,
+            "code_switch_score": 0,
+            "darkness": 0,
+            "dialect_confidence": 0,
+            "dialect_label": "unknown",
+            "dialect_scores": {},
+            "domain": "web",
+            "ellipsis_count": 0,
+            "elongated_count": 0,
+            "emoji_token_count": 0,
+            "emoticon_hits_total": 0,
+            "emotion_levels": {
+              "anger": "none",
+              "disgust": "none",
+              "fear": "none",
+              "joy": "very_happy",
+              "passion": "none",
+              "sadness": "none",
+              "surprise": "none"
+            },
+            "emotional_density": 0.6011,
+            "emotional_entropy_bits": 0,
+            "exclamation_count": 6,
+            "feedback_patterns_active": 6,
+            "global_intensity": 0.6806,
+            "global_intensity_base": 0.5624,
+            "hedging_softening_applied": false,
+            "intensity_band": "high",
+            "lang_token_counts": {
+              "en": 0,
+              "es": 0,
+              "pt": 0
+            },
+            "max_emotion_intensity": 0.6806,
+            "narrative_distance": 0,
+            "narrative_focus": "self",
+            "negative_intensity": 0,
+            "net_certainty": 0.6,
+            "neutral": false,
+            "other_focus_score": 0,
+            "other_pronoun_count": 0,
+            "phrase_hits_total": 1,
+            "positive_intensity": 0.6806,
+            "prev_context_used": false,
+            "primary_language": "en",
+            "profanity_count": 0,
+            "question_count": 0,
+            "rhetorical_score": 0,
+            "self_focus_score": 0.333,
+            "self_pronoun_count": 1,
+            "speaker_target": "mixed",
+            "strong_emoji_count": 0,
+            "temporal_cues": {
+              "persist": 0,
+              "resolve": 0,
+              "worsen": 0
+            },
+            "threat_level": "none",
+            "total_strength": 6.6124,
+            "truncated_to_max_words": false,
+            "uncertainty_count": 0,
+            "uncertainty_score": 0,
+            "valence_normalized": 1,
+            "valence_raw": 0.6806,
+            "word_count_alpha": 11,
+            "word_count_effective": 11
+          },
+          "metrics": {
+            "arousal": 0.85,
+            "certainty": 0,
+            "confidence": 0.901,
+            "globalIntensity": 0.6806,
+            "humor": 0.1,
+            "mixtureProfile": {
+              "dominantStrength": 1,
+              "entropy": 0,
+              "mixtureType": "pure",
+              "secondaryStrength": 0
+            },
+            "negativeIntensity": 0,
+            "neutralIntensity": 0,
+            "positiveIntensity": 0.6806,
+            "sarcasm": 0,
+            "uncertainty": 0
+          },
+          "results": {
+            "current": {
+              "emoji": "😄",
+              "emotionId": "joy",
+              "intensityBucket": "high",
+              "label": "Joy",
+              "labelLocalized": "Joy",
+              "mixtureSummaryKind": "single",
+              "nuancedLabel": "Very happy",
+              "nuancedLabelLocalized": "Very happy",
+              "percent": 68.056,
+              "percentDisplay": "68.1",
+              "score": 6.6124,
+              "scoreDisplay": "6.612",
+              "type": "current"
+            },
+            "dominant": {
+              "emoji": "😄",
+              "emotionId": "joy",
+              "intensityBucket": null,
+              "label": "Joy",
+              "labelLocalized": "Joy",
+              "nuancedLabel": "Joy",
+              "nuancedLabelLocalized": "Joy",
+              "percent": 68.056,
+              "percentDisplay": "68.1",
+              "score": 6.6124,
+              "scoreDisplay": "6.612",
+              "type": "dominant"
+            }
+          },
+          "risk": {
+            "hotline": {
+              "label": "988 Suicide & Crisis Lifeline",
+              "notes": "Call or text 988, or use online chat if available in your area.",
+              "number": "988",
+              "regionCode": "US",
+              "regionName": "United States",
+              "url": "https://988lifeline.org"
+            },
+            "level": "none",
+            "reason": "",
+            "score": 0
+          },
+          "text": "I CANNOT BELIEVE we actually won the championship!!! Best day EVER!!!"
+        },
+        "created_at": "Fri, 18 Dec 2026 22:39:02 GMT",
+        "entry_text": "I CANNOT BELIEVE we actually won the championship!!! Best day EVER!!!",
+        "feedback_text": "Spot on. Pure joy after the final whistle.",
+        "id": 2
+      },
+      {
+        "analysis_json": {
+          "analysis": [
+            {
+              "emoji": "😡",
+              "id": "anger",
+              "label": "Anger",
+              "labelLocalized": "Anger",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "🤢",
+              "id": "disgust",
+              "label": "Disgust",
+              "labelLocalized": "Disgust",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "😨",
+              "id": "fear",
+              "label": "Fear",
+              "labelLocalized": "Fear",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            },
+            {
+              "emoji": "🥲",
+              "id": "joy",
+              "label": "Joy",
+              "labelLocalized": "Joy",
+              "mixture": 0.180097,
+              "score": 2.0189,
+              "scoreDisplay": "2.019"
+            },
+            {
+              "emoji": "🥲",
+              "id": "sadness",
+              "label": "Sadness",
+              "labelLocalized": "Sadness",
+              "mixture": 0.269791,
+              "score": 3.0244,
+              "scoreDisplay": "3.024"
+            },
+            {
+              "emoji": "😍",
+              "id": "passion",
+              "label": "Passion",
+              "labelLocalized": "Passion",
+              "mixture": 0.0466,
+              "score": 0.6965,
+              "scoreDisplay": "0.697"
+            },
+            {
+              "emoji": "😲",
+              "id": "surprise",
+              "label": "Surprise",
+              "labelLocalized": "Surprise",
+              "mixture": 0,
+              "score": 0,
+              "scoreDisplay": "0.000"
+            }
+          ],
+          "coreMixture": [
+            {
+              "emoji": "😡",
+              "id": "anger",
+              "label": "Anger",
+              "labelLocalized": "Anger",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "🤢",
+              "id": "disgust",
+              "label": "Disgust",
+              "labelLocalized": "Disgust",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "😨",
+              "id": "fear",
+              "label": "Fear",
+              "labelLocalized": "Fear",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            },
+            {
+              "emoji": "🥲",
+              "id": "joy",
+              "label": "Joy",
+              "labelLocalized": "Joy",
+              "percent": 18.01,
+              "percentDisplay": "18.0"
+            },
+            {
+              "emoji": "🥲",
+              "id": "sadness",
+              "label": "Sadness",
+              "labelLocalized": "Sadness",
+              "percent": 26.979,
+              "percentDisplay": "27.0"
+            },
+            {
+              "emoji": "😍",
+              "id": "passion",
+              "label": "Passion",
+              "labelLocalized": "Passion",
+              "percent": 4.66,
+              "percentDisplay": "4.7"
+            },
+            {
+              "emoji": "😲",
+              "id": "surprise",
+              "label": "Surprise",
+              "labelLocalized": "Surprise",
+              "percent": 0,
+              "percentDisplay": "0.0"
+            }
+          ],
+          "emotionOrder": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "passion",
+            "surprise"
+          ],
+          "languageGuess": {
+            "en": 0.8854961832061069,
+            "es": 0,
+            "pt": 0.11450381679389311,
+            "unknown": 0
+          },
+          "locale": "en",
+          "meta": {
+            "allcaps_count": 0,
+            "certainty_count": 0,
+            "certainty_score": 0,
+            "code_switch_score": 0,
+            "darkness": 0.228,
+            "dialect_confidence": 0,
+            "dialect_label": "unknown",
+            "dialect_scores": {},
+            "domain": "web",
+            "ellipsis_count": 0,
+            "elongated_count": 0,
+            "emoji_token_count": 0,
+            "emoticon_hits_total": 0,
+            "emotion_levels": {
+              "anger": "none",
+              "disgust": "none",
+              "fear": "none",
+              "joy": "slightly_positive",
+              "passion": "none",
+              "sadness": "sad",
+              "surprise": "none"
+            },
+            "emotional_density": 0.2733,
+            "emotional_entropy_bits": 1.3292,
+            "exclamation_count": 0,
+            "feedback_patterns_active": 0,
+            "global_intensity": 0.4965,
+            "global_intensity_base": 0.512,
+            "hedging_softening_applied": false,
+            "intensity_band": "moderate",
+            "lang_token_counts": {
+              "en": 2,
+              "es": 0,
+              "pt": 0
+            },
+            "max_emotion_intensity": 0.2698,
+            "narrative_distance": 0,
+            "narrative_focus": "self",
+            "negative_intensity": 0.2698,
+            "net_certainty": 0,
+            "neutral": false,
+            "other_focus_score": 0,
+            "other_pronoun_count": 0,
+            "phrase_hits_total": 0,
+            "positive_intensity": 0.2422,
+            "prev_context_used": false,
+            "primary_language": "en",
+            "profanity_count": 0,
+            "question_count": 0,
+            "rhetorical_score": 0,
+            "self_focus_score": 0.667,
+            "self_pronoun_count": 2,
+            "speaker_target": "mixed",
+            "strong_emoji_count": 0,
+            "temporal_cues": {
+              "persist": 0,
+              "resolve": 0,
+              "worsen": 0
+            },
+            "threat_level": "none",
+            "total_strength": 5.7399,
+            "truncated_to_max_words": false,
+            "uncertainty_count": 0,
+            "uncertainty_score": 0,
+            "valence_normalized": -0.0538,
+            "valence_raw": -0.0276,
+            "word_count_alpha": 21,
+            "word_count_effective": 21
+          },
+          "metrics": {
+            "arousal": 0,
+            "certainty": 0,
+            "confidence": 0.695,
+            "globalIntensity": 0.4965,
+            "humor": 0,
+            "mixtureProfile": {
+              "dominantStrength": 0.5434,
+              "entropy": 1.3292,
+              "mixtureType": "mixed",
+              "secondaryStrength": 0.3627
+            },
+            "negativeIntensity": 0.2698,
+            "neutralIntensity": 0,
+            "positiveIntensity": 0.2422,
+            "sarcasm": 0.2,
+            "uncertainty": 0
+          },
+          "results": {
+            "current": {
+              "emoji": "🥲",
+              "emotionId": "sadness",
+              "intensityBucket": "low",
+              "label": "Sadness",
+              "labelLocalized": "Sadness",
+              "mixtureSummaryKind": "pair",
+              "nuancedLabel": "Bittersweet, sad but hopeful",
+              "nuancedLabelLocalized": "Bittersweet, sad but hopeful",
+              "percent": 26.979,
+              "percentDisplay": "27.0",
+              "primaryEmotionId": "sadness",
+              "primaryEmotionWeight": 0.269791,
+              "score": 3.0244,
+              "scoreDisplay": "3.024",
+              "secondaryEmotionId": "joy",
+              "secondaryEmotionWeight": 0.180097,
+              "type": "current"
+            },
+            "dominant": {
+              "emoji": "🥲",
+              "emotionId": "sadness",
+              "intensityBucket": null,
+              "label": "Sadness",
+              "labelLocalized": "Sadness",
+              "nuancedLabel": "Sadness",
+              "nuancedLabelLocalized": "Sadness",
+              "percent": 26.979,
+              "percentDisplay": "27.0",
+              "score": 3.0244,
+              "scoreDisplay": "3.024",
+              "type": "dominant"
+            }
+          },
+          "risk": {
+            "hotline": {
+              "label": "988 Suicide & Crisis Lifeline",
+              "notes": "Call or text 988, or use online chat if available in your area.",
+              "number": "988",
+              "regionCode": "US",
+              "regionName": "United States",
+              "url": "https://988lifeline.org"
+            },
+            "level": "none",
+            "reason": "",
+            "score": 0
+          },
+          "text": "Moving to a new city next week. I am excited about the fresh start but sad to leave my friends behind."
+        },
+        "created_at": "Fri, 18 Dec 2026 22:38:59 GMT",
+        "entry_text": "Moving to a new city next week. I am excited about the fresh start but sad to leave my friends behind.",
+        "feedback_text": "Mostly right, but I felt more excited than sad about the move.",
+        "id": 1
+      }
+    ],
+    "ok": true,
+    "pagination": {
+      "has_next": false,
+      "has_prev": false,
+      "page": 1,
+      "per_page": 20,
+      "total": 4,
+      "total_pages": 1
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "request": "GET /api/admin/users",
+  "signed_in_as": "local admin",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "Users (list, disable, enable) are API-only; there is no users screen.",
+  "response": {
+    "data": [
+      {
+        "created_at": "Fri, 18 Dec 2026 22:38:33 GMT",
+        "email": "marcus.bryan@example.com",
+        "first_name": "Marcus",
+        "id": 2,
+        "is_active": true,
+        "last_name": "Bryan",
+        "preferred_language": "en",
+        "preferred_theme": "dark",
+        "username": "marcus.bryan"
+      },
+      {
+        "created_at": "Fri, 18 Dec 2026 22:38:29 GMT",
+        "email": "emma.dawson@example.com",
+        "first_name": "Emma",
+        "id": 1,
+        "is_active": true,
+        "last_name": "Dawson",
+        "preferred_language": "en",
+        "preferred_theme": "dark",
+        "username": "emma.dawson"
+      }
+    ],
+    "ok": true,
+    "pagination": {
+      "has_next": false,
+      "has_prev": false,
+      "page": 1,
+      "per_page": 20,
+      "total": 2,
+      "total_pages": 1
+    }
+  }
+}

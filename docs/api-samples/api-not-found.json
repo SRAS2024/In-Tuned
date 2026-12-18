@@ -1,0 +1,13 @@
+{
+  "request": "GET /api/this-does-not-exist",
+  "signed_in_as": "nobody",
+  "status": 404,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "response": {
+    "error": {
+      "code": "RES_001",
+      "message": "Resource not found"
+    },
+    "ok": false
+  }
+}

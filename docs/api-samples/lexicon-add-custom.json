@@ -1,0 +1,18 @@
+{
+  "request": "POST /api/admin/lexicons/add-custom {\"word\": \"stoked\", \"language\": \"en\", \"emotions\": {\"joy\": 1.5, \"surprise\": 0.5}}",
+  "signed_in_as": "local admin",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "No network use. Changes only the running server process (lost on restart).",
+  "response": {
+    "data": {
+      "emotions": {
+        "joy": 1.5,
+        "surprise": 0.5
+      },
+      "language": "en",
+      "word": "stoked"
+    },
+    "ok": true
+  }
+}

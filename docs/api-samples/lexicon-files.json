@@ -1,0 +1,21 @@
+{
+  "request": "GET /api/admin/lexicons",
+  "signed_in_as": "local admin",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "The uploaded demo lexicon is stored but never loaded into the detector.",
+  "response": {
+    "data": {
+      "files": [
+        {
+          "content_type": "application/json",
+          "filename": "demo-lexicon-en.json",
+          "id": 1,
+          "language": "en",
+          "uploaded_at": "Fri, 18 Dec 2026 22:39:22 GMT"
+        }
+      ]
+    },
+    "ok": true
+  }
+}

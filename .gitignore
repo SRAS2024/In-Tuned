@@ -18,3 +18,9 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local demo run (screenshot tooling): virtual environment, local database files, logs
+.venv/
+*.db
+*.sqlite3
+*.log

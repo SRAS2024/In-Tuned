@@ -1,0 +1,20 @@
+{
+  "request": "GET /api/journals/stats",
+  "signed_in_as": "Emma Dawson (fictional)",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "response": {
+    "data": {
+      "stats": {
+        "entries_this_month": 11,
+        "entries_this_week": 3,
+        "first_entry": "Wed, 04 Nov 2026 01:14:00 GMT",
+        "flagged_count": 1,
+        "last_entry": "Wed, 16 Dec 2026 22:35:00 GMT",
+        "pinned_count": 2,
+        "total_entries": 16
+      }
+    },
+    "ok": true
+  }
+}

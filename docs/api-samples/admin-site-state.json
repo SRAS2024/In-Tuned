@@ -1,0 +1,30 @@
+{
+  "request": "GET /api/admin/site-state",
+  "signed_in_as": "local admin",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "admin.js reads settings and notices at the top level, but this API nests them under data, so the admin page shows empty lists.",
+  "response": {
+    "data": {
+      "notices": [
+        {
+          "created_at": "Fri, 18 Dec 2026 22:39:19 GMT",
+          "id": 2,
+          "is_active": true,
+          "text": "New: pin your favorite journal entries to keep them at the top of your list."
+        },
+        {
+          "created_at": "Fri, 18 Dec 2026 22:39:18 GMT",
+          "id": 1,
+          "is_active": false,
+          "text": "In tuned will be offline for scheduled upgrades on Saturday from 9 to 10 PM Eastern."
+        }
+      ],
+      "settings": {
+        "maintenance_message": "In tuned is getting a few upgrades. Please check back in an hour.",
+        "maintenance_mode": false
+      }
+    },
+    "ok": true
+  }
+}

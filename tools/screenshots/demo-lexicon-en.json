@@ -1,0 +1,7 @@
+{
+  "language": "en",
+  "words": {
+    "stoked": { "joy": 2.0, "surprise": 0.5 },
+    "bummed": { "sadness": 1.5 }
+  }
+}

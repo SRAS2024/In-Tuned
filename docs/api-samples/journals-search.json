@@ -1,0 +1,28 @@
+{
+  "request": "GET /api/journals?search=airline",
+  "signed_in_as": "Emma Dawson (fictional)",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "Search exists only in the API.",
+  "response": {
+    "data": [
+      {
+        "created_at": "Tue, 10 Nov 2026 02:05:00 GMT",
+        "has_self_harm_flag": false,
+        "id": 3,
+        "is_pinned": false,
+        "title": "Journal entry 11/9/2026, 9:05:00 PM",
+        "updated_at": "Tue, 10 Nov 2026 02:05:00 GMT"
+      }
+    ],
+    "ok": true,
+    "pagination": {
+      "has_next": false,
+      "has_prev": false,
+      "page": 1,
+      "per_page": 20,
+      "total": 1,
+      "total_pages": 1
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "request": "GET /api/site-state",
+  "signed_in_as": "nobody",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "response": {
+    "data": {
+      "maintenance_message": "In tuned is getting a few upgrades. Please check back in an hour.",
+      "maintenance_mode": false,
+      "notice": {
+        "id": 2,
+        "text": "New: pin your favorite journal entries to keep them at the top of your list."
+      }
+    },
+    "ok": true
+  }
+}

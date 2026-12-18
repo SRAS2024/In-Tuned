@@ -1,0 +1,60 @@
+{
+  "request": "GET /api/journals?page=2&per_page=5",
+  "signed_in_as": "Emma Dawson (fictional)",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "Paging exists only in the API; the page always loads the first 20.",
+  "response": {
+    "data": [
+      {
+        "created_at": "Thu, 10 Dec 2026 01:50:00 GMT",
+        "has_self_harm_flag": false,
+        "id": 13,
+        "is_pinned": false,
+        "title": "Entrada de diário 12/9/2026, 8:50:00 PM",
+        "updated_at": "Thu, 10 Dec 2026 01:50:00 GMT"
+      },
+      {
+        "created_at": "Mon, 07 Dec 2026 13:25:00 GMT",
+        "has_self_harm_flag": false,
+        "id": 12,
+        "is_pinned": false,
+        "title": "Entrada de diário 12/7/2026, 8:25:00 AM",
+        "updated_at": "Mon, 07 Dec 2026 13:25:00 GMT"
+      },
+      {
+        "created_at": "Sun, 06 Dec 2026 00:00:00 GMT",
+        "has_self_harm_flag": false,
+        "id": 11,
+        "is_pinned": false,
+        "title": "Entrada de diario 12/5/2026, 7:00:00 PM",
+        "updated_at": "Sun, 06 Dec 2026 00:00:00 GMT"
+      },
+      {
+        "created_at": "Thu, 03 Dec 2026 02:40:00 GMT",
+        "has_self_harm_flag": false,
+        "id": 10,
+        "is_pinned": false,
+        "title": "Entrada de diario 12/2/2026, 9:40:00 PM",
+        "updated_at": "Thu, 03 Dec 2026 02:40:00 GMT"
+      },
+      {
+        "created_at": "Sun, 29 Nov 2026 15:05:00 GMT",
+        "has_self_harm_flag": false,
+        "id": 9,
+        "is_pinned": false,
+        "title": "Entrada de diario 11/29/2026, 10:05:00 AM",
+        "updated_at": "Sun, 29 Nov 2026 15:05:00 GMT"
+      }
+    ],
+    "ok": true,
+    "pagination": {
+      "has_next": true,
+      "has_prev": true,
+      "page": 2,
+      "per_page": 5,
+      "total": 16,
+      "total_pages": 4
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "request": "GET /api/admin/audit-log?per_page=15",
+  "signed_in_as": "local admin",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "The 15 most recent audit records of the demo run.",
+  "response": {
+    "data": {
+      "logs": [
+        {
+          "action": "admin_login",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:47 GMT",
+          "id": 54,
+          "ip_address": "127.0.0.1",
+          "request_id": "476a7643-af48-4066-8a2e-c2c3d136b2be",
+          "resource_id": null,
+          "resource_type": "admin"
+        },
+        {
+          "action": "logout",
+          "actor_id": 1,
+          "actor_type": "user",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:47 GMT",
+          "id": 53,
+          "ip_address": "127.0.0.1",
+          "request_id": "737cdc85-ffa7-42c2-8ad5-71e90198ee56",
+          "resource_id": "1",
+          "resource_type": "user"
+        },
+        {
+          "action": "password_change",
+          "actor_id": 1,
+          "actor_type": "user",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:47 GMT",
+          "id": 52,
+          "ip_address": "127.0.0.1",
+          "request_id": "47141e8f-fefd-4043-967f-62bef8209f21",
+          "resource_id": "1",
+          "resource_type": "user"
+        },
+        {
+          "action": "password_change",
+          "actor_id": 1,
+          "actor_type": "user",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:47 GMT",
+          "id": 51,
+          "ip_address": "127.0.0.1",
+          "request_id": "9692b600-1b55-468f-adae-61cb45a6c784",
+          "resource_id": "1",
+          "resource_type": "user"
+        },
+        {
+          "action": "login",
+          "actor_id": 1,
+          "actor_type": "user",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:47 GMT",
+          "id": 50,
+          "ip_address": "127.0.0.1",
+          "request_id": "9adc36ee-05ed-42b2-87f0-1e8063856153",
+          "resource_id": "1",
+          "resource_type": "user"
+        },
+        {
+          "action": "enable_user",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:25 GMT",
+          "id": 49,
+          "ip_address": "127.0.0.1",
+          "request_id": "53a96d57-43ad-4f26-9236-1411d4c792f2",
+          "resource_id": "2",
+          "resource_type": "user"
+        },
+        {
+          "action": "disable_user",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:23 GMT",
+          "id": 48,
+          "ip_address": "127.0.0.1",
+          "request_id": "7aca918a-93b5-43fc-8f75-10492b653f3a",
+          "resource_id": "2",
+          "resource_type": "user"
+        },
+        {
+          "action": "upload",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": {
+            "filename": "demo-lexicon-en.json",
+            "language": "en",
+            "size": 121
+          },
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:22 GMT",
+          "id": 47,
+          "ip_address": "127.0.0.1",
+          "request_id": "3a8397e8-6f2c-4d56-83b8-ce33dcdd039e",
+          "resource_id": "1",
+          "resource_type": "lexicon_file"
+        },
+        {
+          "action": "create",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": {
+            "is_active": true,
+            "text": "New: pin your favorite journal entries to keep them at the top of your list."
+          },
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:19 GMT",
+          "id": 46,
+          "ip_address": "127.0.0.1",
+          "request_id": "7de658c2-364e-4ca1-9560-cc7d67ebfddb",
+          "resource_id": "2",
+          "resource_type": "notice"
+        },
+        {
+          "action": "create",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": {
+            "is_active": false,
+            "text": "In tuned will be offline for scheduled upgrades on Saturday from 9 to 10 PM Eastern."
+          },
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:18 GMT",
+          "id": 45,
+          "ip_address": "127.0.0.1",
+          "request_id": "6deb0164-c04d-4cbe-ace4-ef7e7c9e2a79",
+          "resource_id": "1",
+          "resource_type": "notice"
+        },
+        {
+          "action": "maintenance_toggle",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": {
+            "maintenance_mode": false
+          },
+          "before_state": {
+            "maintenance_mode": true
+          },
+          "created_at": "Fri, 18 Dec 2026 22:39:18 GMT",
+          "id": 44,
+          "ip_address": "127.0.0.1",
+          "request_id": "a1adbef2-8839-4691-9337-4e8cfe1df4cc",
+          "resource_id": "1",
+          "resource_type": "site_settings"
+        },
+        {
+          "action": "admin_login",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:14 GMT",
+          "id": 43,
+          "ip_address": "127.0.0.1",
+          "request_id": "e4f3d461-a6c9-4bb8-8d49-1be7253434c4",
+          "resource_id": null,
+          "resource_type": "admin"
+        },
+        {
+          "action": "maintenance_toggle",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": {
+            "maintenance_mode": true
+          },
+          "before_state": {
+            "maintenance_mode": false
+          },
+          "created_at": "Fri, 18 Dec 2026 22:39:10 GMT",
+          "id": 42,
+          "ip_address": "127.0.0.1",
+          "request_id": "b849f7ba-7954-4988-9d51-aac07e72176d",
+          "resource_id": "1",
+          "resource_type": "site_settings"
+        },
+        {
+          "action": "admin_login",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:04 GMT",
+          "id": 41,
+          "ip_address": "127.0.0.1",
+          "request_id": "bdb1c749-fd57-4c2b-9b5d-0a1b96cd097e",
+          "resource_id": null,
+          "resource_type": "admin"
+        },
+        {
+          "action": "admin_login_failed",
+          "actor_id": null,
+          "actor_type": "admin",
+          "after_state": null,
+          "before_state": null,
+          "created_at": "Fri, 18 Dec 2026 22:39:03 GMT",
+          "id": 40,
+          "ip_address": "127.0.0.1",
+          "request_id": "934271b0-843f-4a80-b683-c49dfee6ed09",
+          "resource_id": null,
+          "resource_type": "admin"
+        }
+      ]
+    },
+    "ok": true
+  }
+}

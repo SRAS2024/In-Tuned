@@ -1,0 +1,34 @@
+{
+  "request": "GET /api/analytics/insights",
+  "signed_in_as": "Emma Dawson (fictional)",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "Analytics exist only in the API.",
+  "response": {
+    "data": {
+      "insights": [
+        {
+          "message": "Joy appears in 19% of your entries.",
+          "title": "Dominant Emotion",
+          "type": "highlight"
+        },
+        {
+          "message": "You've experienced 7 different dominant emotions. This emotional diversity is healthy!",
+          "title": "Emotional Range",
+          "type": "positive"
+        },
+        {
+          "message": "You write an average of 8.6 entries per week.",
+          "title": "Writing Frequency",
+          "type": "stat"
+        },
+        {
+          "message": "Congratulations on reaching 10 journal entries!",
+          "title": "Milestone Reached!",
+          "type": "achievement"
+        }
+      ]
+    },
+    "ok": true
+  }
+}

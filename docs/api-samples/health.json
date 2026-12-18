@@ -1,0 +1,14 @@
+{
+  "request": "GET /api/health",
+  "signed_in_as": "nobody",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "response": {
+    "data": {
+      "database": "connected",
+      "status": "healthy",
+      "version": "2.0.0"
+    },
+    "ok": true
+  }
+}

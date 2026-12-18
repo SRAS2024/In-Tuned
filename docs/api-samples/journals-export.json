@@ -1,0 +1,41 @@
+{
+  "request": "GET /api/journals/export",
+  "signed_in_as": "Emma Dawson (fictional)",
+  "status": 200,
+  "captured": "2026-12-18 from a local demo server with fictional data",
+  "note": "Trimmed to the first two entries; the stored analysis snapshots are omitted here.",
+  "response": {
+    "data": {
+      "count": 16,
+      "exported_at": null,
+      "journals": [
+        {
+          "analysis_json": "(omitted in this sample)",
+          "created_at": "Wed, 04 Nov 2026 01:14:00 GMT",
+          "has_self_harm_flag": false,
+          "id": 1,
+          "is_pinned": true,
+          "journal_text": "Proud of myself. Next step: send the draft to my advisor on Monday.",
+          "source_text": "I finally finished the first draft of my thesis today and I feel so proud and relieved. Celebrating with tacos tonight!",
+          "title": "Journal entry 11/3/2026, 8:14:00 PM",
+          "updated_at": "Wed, 04 Nov 2026 01:14:00 GMT",
+          "user_id": 1
+        },
+        {
+          "analysis_json": "(omitted in this sample)",
+          "created_at": "Fri, 06 Nov 2026 12:42:00 GMT",
+          "has_self_harm_flag": false,
+          "id": 2,
+          "is_pinned": false,
+          "journal_text": "Wrote down three stories to tell. Going to bed early.",
+          "source_text": "My job interview is tomorrow morning and I keep rehearsing my answers. I am nervous and a little scared I will freeze.",
+          "title": "Journal entry 11/6/2026, 7:42:00 AM",
+          "updated_at": "Fri, 06 Nov 2026 12:42:00 GMT",
+          "user_id": 1
+        },
+        "... 14 more items omitted in this sample ..."
+      ]
+    },
+    "ok": true
+  }
+}
