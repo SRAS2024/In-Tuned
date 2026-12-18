@@ -120,8 +120,8 @@ the groups depend on each other's data, so a group that fails should be redone f
 ## The live site pictures
 
 `node tools/screenshots/capture.mjs live` took the `00-live-*` pictures and the
-`docs/api-samples/live-*` files from https://intunedreflection.com on 2026-12-18, shortly
-before the live site was retired. They cannot be taken again once the site is gone.
+`docs/api-samples/live-*` files from the live site, intunedreflection.com, on 2026-12-18,
+shortly before it was retired. They cannot be taken again now that the site is gone.
 
 ## Optional settings
 

@@ -1,555 +1,511 @@
 # In-Tuned
 
-**Multi-lingual emotion detection and journaling platform for enhanced self-awareness and mental well-being.**
+In-Tuned (shown on screen as "In tuned") was a web app for noticing the feelings in a short
+piece of writing. You typed up to 250 words in English, Spanish or Portuguese, and it showed how
+the text divided across seven emotions (anger, disgust, fear, joy, sadness, passion and
+surprise), named the strongest one, and gave a plainer description such as "Very happy" or
+"Bittersweet, sad but hopeful". If the text contained self-harm language, it opened a panel with
+a crisis line and an emergency number for the visitor's country. Signed-in users could keep a
+private journal of their analyses with their own notes. It is a Flask and PostgreSQL app with a
+plain JavaScript front end, and the emotion detection is a rule-based engine with word lists,
+written in Python.
 
-**Live Site**: [https://intunedreflection.com](https://intunedreflection.com)
+## Status
 
----
+Retired in December 2026. The live site, intunedreflection.com, was taken offline. This
+repository is kept as a portfolio piece: the code, these notes, and a full set of screenshots
+taken just before the site went offline. The code still runs on a local computer; see
+[Run it locally](#run-it-locally).
 
-## Table of Contents
+## Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Quick Start](#quick-start)
-- [Configuration](#configuration)
-- [Project Structure](#project-structure)
-- [API Reference](#api-reference)
-- [Emotion Detection Engine](#emotion-detection-engine)
-- [Development](#development)
-- [Deployment](#deployment)
-- [Security](#security)
-- [Contributing](#contributing)
+- [What it did](#what-it-did)
+- [Walkthrough](#walkthrough)
+- [All screenshots](#all-screenshots)
+- [Known issues](#known-issues)
+- [Tech stack](#tech-stack)
+- [Architecture](#architecture)
+- [Project layout](#project-layout)
+- [Run it locally](#run-it-locally)
+- [Tests and code quality](#tests-and-code-quality)
+- [Deployment history](#deployment-history)
+- [Security notes](#security-notes)
 - [License](#license)
-- [Acknowledgments](#acknowledgments)
+- [Credits](#credits)
 
----
+## What it did
 
-## Overview
+### Emotion analysis
 
-In-Tuned is a Flask-based web application that analyzes emotions in text across multiple languages and provides users with a personal journaling experience enriched by emotional insights. Whether you're reflecting on your day or exploring how your words carry emotional weight, In-Tuned offers real-time feedback across seven core emotions.
+- A text box takes up to 250 words. A counter shows the count (for example "21/250 words") and
+  typing stops at the limit.
+- ANALYZE shows:
+  - Core mixture: a bar for each of the seven emotions, adding up to 100 percent.
+  - Analysis: a score for each emotion, with three decimals.
+  - Results: the Dominant emotion and the Current emotion, a more specific description.
+  - An emoji for the main feeling and a status line.
+- Each emotion has five descriptions, from mild to strong:
 
-The platform also includes built-in safety features that detect crisis-related language and surface region-specific helpline resources when needed.
+| Emotion | Descriptions, mild to strong |
+| --- | --- |
+| Anger | Slightly irritated, Frustrated, Angry, Very angry, Furious |
+| Disgust | Slightly put off, Uncomfortable, Displeased, Disgusted, Repulsed |
+| Fear | Slightly uneasy, Worried, Anxious, Very anxious, Panicked |
+| Joy | Slightly pleased, Content, Happy, Very happy, Overjoyed |
+| Sadness | A little low, Low and tired, Heavy hearted, Very sad and heavy, Heartbroken |
+| Passion | Warm affection, Affectionate, Loving, Deeply loving, Intensely in love |
+| Surprise | Slightly surprised, Surprised, Very surprised, Shocked, Stunned |
 
-**Try it now**: [https://intunedreflection.com](https://intunedreflection.com)
+- When two emotions are close, the Current emotion can be a combined description, such as
+  "Bittersweet, sad but hopeful" (sadness with joy), "Hurt and angry", "Nervous excitement" or
+  "Missing someone you love".
+- Capital letters and repeated exclamation marks count as emphasis. "I cannot believe we
+  actually won the championship. Best day ever." scores joy 3.323 (Happy); "I CANNOT BELIEVE we
+  actually won the championship!!! Best day EVER!!!" scores 6.612 (Very happy).
+- A text without emotional words shows "neutral".
+- The detector reads English, Spanish and Portuguese, including texts that mix them. The analysis
+  runs entirely on the server; no outside service is called.
+- The API also returns arousal, sarcasm, humor and confidence values. The page shows only the
+  confidence, as the "Barnhart rating" of a journal entry.
 
----
+### Safety
 
-## Features
+- When the detector finds self-harm language, a dialog opens over the result with the title
+  "Wait! You are priceless and important.", a short message, and two buttons that start a phone
+  call: a crisis line and emergency services.
+- The numbers come from the browser's language and region setting:
 
-### Emotion Analysis
-- **7 Core Emotions**: Anger, disgust, fear, joy, sadness, passion, and surprise
-- **Multi-Language Support**: Emotion detection in English, Spanish, and Portuguese
-- **Real-Time Analysis**: Instant emotional breakdown with intensity levels and nuanced labels
-- **Arousal & Confidence Metrics**: Quantified emotional intensity and analysis reliability scores
-- **Typographic Emphasis Detection**: Recognizes ALL CAPS, punctuation patterns (!!!, ???), and other emphasis cues
+| Region | Crisis line | Emergency |
+| --- | --- | --- |
+| United States and Canada | 988 | 911 |
+| Brazil | 188 (CVV) | 190 |
+| Mexico | 800 911 2000 (Línea de la Vida) | 911 |
+| Portugal | +351 213 544 545 (SOS Voz Amiga) | 112 |
+| Spain | 024 | 112 |
 
-### Journaling
-- **Personal Journal**: Create, edit, search, and organize journal entries
-- **Emotion Snapshots**: Each entry captures the full emotional analysis at time of writing
-- **Pinned Entries**: Mark important entries for quick access
-- **Pagination & Search**: Navigate large collections of entries efficiently
+- Any other region gets the United States numbers.
+- A journal entry saved from such a text gets a warning icon, and its warning button opens the
+  crisis dialog again (see [Known issues](#known-issues)).
 
-### Safety & Crisis Support
-- **Self-Harm Detection**: Automatic keyword flagging in English, Spanish, and Portuguese — including modern slang variants (e.g., "unalive", "sewerslide")
-- **Crisis Severity Levels**: None, possible, likely, and severe
-- **Regional Hotlines**: Context-aware crisis resource links based on user region
+### Accounts
 
-### User Experience
-- **Dark / Light Theme**: Toggle between themes with persistent preference
-- **Responsive Design**: Full support for desktop, tablet, and mobile
-- **Multi-Language UI**: Interface available in English, Spanish, and Portuguese
-- **Per-Tab Sessions**: Independent session storage across browser tabs
+- Create an account with first name, last name, username, email and password. In production a
+  password needed at least 8 characters with an upper-case letter, a lower-case letter and a
+  number, and common passwords were refused.
+- Sign in with email or username. After five wrong passwords the account is locked for 15
+  minutes from the last failed attempt.
+- Forgot password: enter the account's email, first name and last name, then choose a new
+  password. No email is sent.
+- Settings, for signed-in users: dark or light theme and interface language, saved to the
+  account, and account deletion (password plus two confirmation boxes). Visitors who are not
+  signed in follow the light or dark setting of their device.
+- An administrator could disable an account through the API; a disabled account cannot sign in.
 
-### Administration
-- **Admin Dashboard**: System monitoring, user management, and audit logs
-- **Maintenance Mode**: Pause the application with custom messages
-- **System Notices**: Display announcements to all users
-- **Lexicon Management**: Upload, expand, and manage emotion detection lexicons
-- **Feedback Review**: View and manage user-submitted feedback on analyses
+### Journal
 
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| **Backend** | Python 3.10+, Flask 3.0, Gunicorn |
-| **Database** | PostgreSQL 13+ (SQLite for development) |
-| **Migrations** | Alembic 1.13 |
-| **Frontend** | Vanilla JavaScript, HTML5, CSS3 |
-| **Caching** | Flask-Caching (in-memory, Redis, or filesystem) |
-| **Security** | Werkzeug Security (password hashing), Flask-WTF (CSRF), Flask-Limiter (rate limiting) |
-| **Testing** | pytest, httpx, coverage |
-| **Code Quality** | Black, Ruff, mypy, Bandit |
-| **Containerization** | Docker, Docker Compose |
-| **Deployment** | Railway |
-| **Error Tracking** | Sentry (optional) |
-
----
-
-## Quick Start
-
-### Prerequisites
-
-- Python 3.10 or higher
-- PostgreSQL 13 or higher
-- Redis (optional, for production caching and rate limiting)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/SRAS2024/In-Tuned.git
-   cd In-Tuned
-   ```
-
-2. **Create a virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
-   ```
-
-5. **Initialize the database**
-   ```bash
-   alembic upgrade head
-   flask --app wsgi:application create-admin
-   ```
-
-6. **Run the development server**
-   ```bash
-   flask --app wsgi:application run --debug
-   ```
-
-   Or using Make:
-   ```bash
-   make run
-   ```
-
-7. **Access the application**
-   - Web UI: http://localhost:5000
-   - Admin panel: http://localhost:5000/admin
-
-### Using Docker
-
-```bash
-# Build and start all services
-docker-compose up -d
-
-# Run migrations
-docker-compose --profile migrate run --rm migrate
-
-# View logs
-docker-compose logs -f app
-```
-
----
-
-## Configuration
-
-All configuration is managed through environment variables. See `.env.example` for the full list.
-
-### Required Variables
-
-| Variable | Description |
-|----------|-------------|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `SECRET_KEY` | Flask session secret (min 32 chars) |
-| `ADMIN_USERNAME` | Admin panel username |
-| `ADMIN_PASSWORD` | Admin panel password |
-| `DEV_PASSWORD` | Dev/maintenance mode password |
-
-### Optional Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `APP_ENV` | `development` | Environment (`development` / `staging` / `production` / `testing`) |
-| `RATELIMIT_ENABLED` | `false` | Enable rate limiting (enabled by default in staging/production) |
-| `SESSION_LIFETIME` | `604800` | Session timeout in seconds (default: 7 days) |
-| `REDIS_URL` | — | Redis connection string for caching/rate limiting |
-| `RAPIDAPI_KEY` | — | API key for external dictionary expansion |
-| `SENTRY_DSN` | — | Sentry error tracking DSN |
-| `DATABASE_POOL_SIZE` | `5` | Database connection pool size |
-| `PASSWORD_MIN_LENGTH` | `8` | Minimum password length |
-| `MAX_LOGIN_ATTEMPTS` | `5` | Max failed logins before lockout |
-
----
-
-## Project Structure
-
-```
-In-Tuned/
-├── app/                          # Application package
-│   ├── __init__.py              # App factory (create_app)
-│   ├── config.py                # Configuration classes
-│   ├── extensions.py            # Flask extensions
-│   ├── logging_config.py        # Logging setup
-│   ├── cli.py                   # CLI commands
-│   ├── blueprints/              # Route handlers
-│   │   ├── auth.py              # Authentication routes
-│   │   ├── admin.py             # Admin panel routes
-│   │   ├── entries.py           # Journal entry routes
-│   │   ├── detector.py          # Emotion analysis routes
-│   │   ├── lexicon.py           # Lexicon management routes
-│   │   ├── feedback.py          # User feedback routes
-│   │   ├── analytics.py         # Usage statistics routes
-│   │   ├── site.py              # Site status routes
-│   │   └── users.py             # User profile routes
-│   ├── db/                      # Database layer
-│   │   ├── connection.py        # Connection pooling
-│   │   ├── transaction.py       # Transaction management
-│   │   └── repositories/        # Data access objects
-│   │       ├── base.py          # Base repository
-│   │       ├── user_repository.py
-│   │       ├── journal_repository.py
-│   │       ├── site_repository.py
-│   │       ├── feedback_repository.py
-│   │       ├── audit_repository.py
-│   │       └── lexicon_repository.py
-│   ├── services/                # Business logic
-│   │   ├── detector_service.py  # Emotion detection orchestration
-│   │   └── lexicon_service.py   # External lexicon integration
-│   └── utils/                   # Utilities
-│       ├── errors.py            # Custom exceptions
-│       ├── responses.py         # API response helpers
-│       ├── validation.py        # Input validation
-│       └── security.py          # Security utilities
-├── detector/                    # Emotion detection engine
-│   ├── detector.py              # Core detector (v31-espt-meta-db)
-│   ├── formatter.py             # Output formatting for client
-│   ├── external_lexicon.py      # Urban Dictionary & Free Dictionary APIs
-│   ├── lexicon_loader.py        # Lexicon file loading
-│   └── lexicons/                # Emotion lexicon data
-│       ├── english.py           # English emotion keywords
-│       ├── spanish.py           # Spanish emotion keywords
-│       ├── portuguese.py        # Portuguese emotion keywords
-│       └── safety.py            # Self-harm detection keywords
-├── client/                      # Frontend files
-│   ├── index.html               # Main application page
-│   ├── admin.html               # Admin dashboard
-│   ├── main.js                  # Core application logic
-│   ├── admin.js                 # Admin panel logic
-│   ├── styles.css               # Main styles
-│   ├── css/                     # Additional stylesheets
-│   │   ├── analytics.css
-│   │   └── components.css
-│   └── js/                      # Additional JavaScript modules
-│       ├── api.js               # API client
-│       ├── ui.js                # UI helpers
-│       ├── validation.js        # Client-side validation
-│       ├── analytics.js         # Analytics UI
-│       └── export-import.js     # Data export/import
-├── migrations/                  # Alembic database migrations
-├── tests/                       # Test suite
-├── docs/                        # Documentation
-├── .env.example                 # Environment template
-├── alembic.ini                  # Alembic configuration
-├── docker-compose.yml           # Docker setup
-├── Dockerfile                   # Container definition
-├── Makefile                     # Development tasks
-├── pyproject.toml               # Project configuration
-├── requirements.txt             # Python dependencies
-├── server.py                    # Monolithic server (legacy)
-├── main.py                      # Gunicorn/Railway entry point
-└── wsgi.py                      # WSGI entry point
-```
-
----
-
-## API Reference
-
-### Authentication
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/auth/register` | POST | Register a new user |
-| `/api/auth/login` | POST | Login with email or username |
-| `/api/auth/logout` | POST | End the current session |
-| `/api/auth/me` | GET | Get current user profile |
-| `/api/auth/update-settings` | POST | Update user preferences |
-| `/api/auth/reset-password` | POST | Reset password |
-| `/api/auth/change-password` | POST | Change current password |
-
-### Journal Entries
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/journals` | GET | List user's entries (paginated, searchable) |
-| `/api/journals` | POST | Create a new entry |
-| `/api/journals/<id>` | GET | Get a specific entry |
-| `/api/journals/<id>` | PUT | Update an entry |
-| `/api/journals/<id>` | DELETE | Delete an entry |
-| `/api/journals/<id>/pin` | POST | Toggle pin status |
-| `/api/journals/stats` | GET | Get journal statistics |
-| `/api/journals/export` | GET | Export journal entries |
-
-### Emotion Analysis
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/analyze` | POST | Analyze text for emotions (1–250 words) |
-
-**Request body:**
-```json
-{
-  "text": "I feel great today!",
-  "locale": "en",
-  "region": "US"
-}
-```
-
-### User Profile
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/users/profile` | GET | Get user profile |
-| `/api/users/profile` | PUT | Update user profile |
-| `/api/users/email` | PUT | Update email address |
-| `/api/users/account` | DELETE | Delete user account |
-| `/api/users/stats` | GET | Get user statistics |
-| `/api/users/export` | GET | Export user data |
+- After an analysis, signed-in users get a "+" button that saves it as a journal entry: the
+  original text, a snapshot of the analysis and a note of their own. Entries are titled "Journal
+  entry" with the date and time.
+- The journal lists pinned entries first, then all entries, newest first. The page shows only
+  the first 20 entries in that order.
+- Opening an entry shows the Dominant and Current emotion, the Barnhart rating, the original
+  text, the snapshot and the note.
+- An entry can be pinned, its note edited, or the entry deleted after a confirmation.
+- Search, paging, statistics and export exist in the API but not on the page.
 
 ### Feedback
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/feedback` | POST | Submit feedback on an analysis |
+- After an analysis, visitors get a "Help" button and signed-in users a "?" button. Both open
+  "Do not feel this analysis is accurate?", which shows the text and the analysis and asks what
+  was wrong. Feedback is stored without any link to an account.
+- Feedback that names a wrong emotion (for example "sadness does not fit") adjusts later analyses
+  on the same server process. These adjustments live in memory and are lost when the server
+  restarts.
 
-### Analytics
+### Languages
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/analytics/emotions` | GET | Emotion distribution statistics |
-| `/api/analytics/activity` | GET | User activity data |
-| `/api/analytics/insights` | GET | Emotional insights |
+- The language menu offers 12 interface languages: English, Spanish, Portuguese, French, German,
+  Italian, Japanese, Korean, Chinese, Arabic (laid out right to left), Hindi and Russian. A first
+  visit picks one from the browser's language.
+- Only the header, the analyzer, the About dialog and the crisis dialog are translated. Sign-in,
+  journal, settings, feedback and the admin page stay in English.
+- Analysis works only while the interface is English, Spanish or Portuguese; the result labels
+  then appear in that language.
 
-### Admin
+### Site notices and maintenance
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/admin/login` | POST | Admin authentication |
-| `/api/admin/logout` | POST | Admin logout |
-| `/api/admin/site-state` | GET | Get admin site state |
-| `/api/admin/maintenance` | POST | Toggle maintenance mode |
-| `/api/admin/notices` | POST | Create a system notice |
-| `/api/admin/notices/<id>` | PATCH | Update a notice |
-| `/api/admin/feedback` | GET | View user feedback |
-| `/api/admin/feedback/download` | GET | Download feedback as CSV |
-| `/api/admin/feedback/delete` | DELETE | Delete feedback entries |
-| `/api/admin/audit-log` | GET | View audit log |
-| `/api/admin/users` | GET | List all users |
-| `/api/admin/users/<id>/disable` | POST | Disable a user account |
-| `/api/admin/users/<id>/enable` | POST | Enable a user account |
-| `/api/admin/stats` | GET | System statistics |
-| `/api/admin/lexicons` | GET | List lexicon files |
-| `/api/admin/lexicons/upload` | POST | Upload a lexicon file |
-| `/api/admin/lexicons/<id>` | DELETE | Delete a lexicon file |
-| `/api/admin/lexicons/stats` | GET | Lexicon statistics |
-| `/api/admin/lexicons/lookup` | POST | Look up word emotions |
-| `/api/admin/lexicons/expand` | POST | Expand lexicon via external APIs |
-| `/api/admin/lexicons/add-word` | POST | Add word to lexicon |
-| `/api/admin/lexicons/add-custom` | POST | Add custom word to lexicon |
+- The admin can show one short notice under the page heading.
+- Maintenance mode replaces the page with "In tuned is temporarily offline" and the admin's
+  message. Only the page is hidden; the API keeps answering.
+- Unknown page addresses show the home page. Unknown API addresses and missing files return a
+  JSON error.
 
-### Site
+### Admin page
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/health` | GET | Health check |
-| `/api/site-state` | GET | Site status, maintenance mode, notices |
-| `/api/version` | GET | Application version |
+- The admin page, /admin, asks for an admin username and password set in the server's
+  environment, shows a short "Loading admin tools." screen, then five panels:
+  - Developer updates: maintenance mode on or off, with the message visitors see. Turning it on
+    needs a second, developer password.
+  - Notices: add a notice and choose which one is active.
+  - Lexicons: upload or delete word-list files for English, Spanish or Portuguese. The files are
+    stored in the database, but the detector never reads them.
+  - Feedback: a count, a viewer and a download. Downloading deletes all stored feedback.
+  - Admin notes: a placeholder panel.
+- More admin tools exist only in the API: listing, disabling and enabling users, the audit log,
+  statistics, and lexicon tools. The lookup, expand and add-word tools query Urban Dictionary and
+  the Free Dictionary API. Words added with expand, add-word or add-custom change only the
+  running server's word lists and are lost on restart.
 
-### Response Format
+## Walkthrough
 
-All endpoints return JSON:
+These pictures follow one visit from the first analysis to the admin page. Every person and text
+in them is fictional. All 108 screens are in [the screenshot gallery](docs/SCREENSHOTS.md).
 
-```json
-{
-  "ok": true,
-  "data": { ... }
-}
+### 1. Analyze a text
+
+![Analysis of a text about finishing a thesis, with Joy at 75.5 percent and the label Very happy](docs/screenshots/01-analyzer-03-result-joy.png)
+
+The text "I finally finished the first draft of my thesis today and I feel so proud and
+relieved. Celebrating with tacos tonight!" after pressing ANALYZE. Core mixture: Joy 75.5%,
+Surprise 13.1%, Passion 6.6%, Sadness 4.8%. Scores: Joy 7.216, Sadness 0.524. Results: Dominant
+Joy, Current emotion Very happy, with a grinning emoji, the status "Analysis complete" and a Help
+button for feedback.
+
+### 2. Mixed feelings
+
+![Analysis of a text about moving, with Sadness 54.3 percent, Joy 36.3 percent and the label Bittersweet, sad but hopeful](docs/screenshots/01-analyzer-04-result-mixed.png)
+
+The text "Moving to a new city next week. I am excited about the fresh start but sad to leave my
+friends behind." Core mixture: Sadness 54.3%, Joy 36.3%, Passion 9.4%. Dominant Sadness, and the
+combined Current emotion "Bittersweet, sad but hopeful", with a smiling face with a tear.
+
+### 3. Crisis support
+
+![Crisis dialog titled Wait! You are priceless and important, with buttons for 988 and 911](docs/screenshots/02-safety-01-crisis-us.png)
+
+Self-harm language (the repository's Portuguese test phrase "não aguento mais", "I can't take it
+anymore") opens this dialog with a United States English browser: "Wait! You are priceless and
+important.", a message that help is available, and the buttons "Contact suicide hotline" (988),
+a red "Contact emergency services" (911) and Close. Behind it: Dominant Anger, Current emotion
+Hurt and angry.
+
+### 4. Create an account
+
+![Create account form filled in for Marcus Bryan](docs/screenshots/04-accounts-03-register.png)
+
+The Create account form for the demo user Marcus Bryan: first and last name, username
+marcus.bryan, email marcus.bryan@example.com, and a masked password entered twice, with the hint
+"At least 8 characters with uppercase, lowercase, and a number".
+
+### 5. Save an analysis to the journal
+
+![New journal entry dialog with the original text, an analysis snapshot and a reflection](docs/screenshots/03-journal-02-new-entry.png)
+
+Signed in as the demo user Emma Dawson, the "+" button opens "New journal entry" for the text "I
+finally fixed the leaky kitchen faucet by myself today. Small win, but I feel proud and calm."
+It shows the original text, an analysis snapshot (Joy 78.5%, Dominant Joy, Current emotion Joy)
+and her note "Bought a new washer for the bathroom sink too. Saturday project.", with Cancel and
+SAVE.
+
+### 6. Read an entry later
+
+![Journal entry about moving, with Dominant Sadness and Bittersweet, sad but hopeful](docs/screenshots/03-journal-04-entry-detail.png)
+
+The journal lists pinned entries first, then all entries newest first. The open entry, "Journal
+entry 12/14/2026, 8:00:00 PM", shows Dominant Sadness, Current emotion "Bittersweet, sad but
+hopeful", Barnhart rating 0.695, the original text, the snapshot (Sadness 27.0%, Joy 18.0%,
+Passion 4.7%) and the note "Packing the books first. Promised everyone video calls on Fridays."
+
+### 7. Report a wrong result
+
+![Feedback dialog titled Do not feel this analysis is accurate?, with the text, the analysis and an empty feedback box](docs/screenshots/07-feedback-02-modal.png)
+
+The Help button opens "Do not feel this analysis is accurate?": a note that feedback is
+anonymous, the entry text, the analysis (Sadness 27.0%, Joy 18.0%, Passion 4.7%) and a required
+Feedback box, with Cancel and SUBMIT.
+
+### 8. Another language
+
+![Spanish interface with an analysis of a Spanish text: Ira 72.8 percent, Frustrado](docs/screenshots/06-language-02-spanish.png)
+
+The interface in Spanish ("Detector de emociones") with a Spanish text about a cancelled flight.
+Core mixture: Ira (anger) 72.8%, Tristeza (sadness) 15.1%, Asco (disgust) 12.1%. Principal Ira;
+Emoción actual Frustrado. The status line and the Help button stay in English.
+
+### 9. On a phone
+
+<img src="docs/screenshots/01-analyzer-25-mobile-home.png" alt="In tuned home page on a phone with an empty analyzer" width="390">
+
+The home page on a phone, in one column: the header with help, settings and Log in, the heading
+"Emotion detector", the empty Text box with "250 word maximum", ANALYZE, and the Core mixture
+bars with every emotion at 0.0%.
+
+### 10. Maintenance and the admin page
+
+![Maintenance page saying In tuned is temporarily offline](docs/screenshots/08-site-03-maintenance.png)
+
+With maintenance mode on, visitors see only a card: "In tuned is temporarily offline", the
+admin's message "In tuned is getting a few upgrades. Please check back in an hour." and a thank
+you for their patience.
+
+![Admin dashboard with Developer updates, Notices, Lexicons, Feedback and Admin notes panels](docs/screenshots/09-admin-04-dashboard.png)
+
+The admin dashboard: "Welcome, Admin", Logout, and the panels Developer updates (maintenance
+status "Online" and the message), Notices, Lexicons, Feedback (a count, View Feedback and
+DOWNLOAD) and Admin notes. With the deployed server the notice, lexicon and feedback lists show
+as empty and the count shows 0 although four feedback entries existed (see
+[Known issues](#known-issues)).
+
+## All screenshots
+
+[docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) has all 108 pictures in ten groups (live site,
+analyzer, safety, journal, accounts, settings, languages, feedback, site states and admin), each
+with a caption that describes what is on screen. [docs/api-samples/](docs/api-samples/) holds
+example API responses, including features that have no screen (journal search and export,
+statistics, analytics, the admin user list and the audit log). The scripts that took the
+pictures are in [tools/screenshots/](tools/screenshots/README.md).
+
+## Known issues
+
+These are the problems in the app as it was deployed at retirement. They will not be fixed.
+
+1. Creating an account answers with a server error (HTTP 500) even though the account is
+   created, because the audit record cannot store the date values. The page recovers and shows
+   the new user signed in.
+2. The warning button on a flagged journal entry opens the crisis dialog behind the journal
+   window, so it is only seen after closing the journal. Its numbers are the ones set by the
+   most recent analysis, or 988 and 911 if there was none.
+3. The admin page was written for the original server's responses. With the deployed server, its
+   notice, lexicon and feedback lists stay empty, the feedback count shows 0, a wrong developer
+   password shows "[object Object]", and after a reload the maintenance status says "Online"
+   even while maintenance is on. The on/off switch itself has no visible colours.
+4. Uploaded lexicon files are stored but never used by the detector, although the admin page says
+   they are.
+5. The admin feedback download deletes all stored feedback as soon as the file is fetched,
+   without asking first. Only a note on the page warns about it.
+6. Analysis fails with "Validation failed" when the interface language is not English, Spanish
+   or Portuguese. Because a first visit takes the interface language from the browser, a
+   visitor whose browser was set to French, German or another of those languages could not
+   analyze anything until switching to English, Spanish or Portuguese.
+7. Translation is partial: dialogs other than About and the crisis dialog stay in English, and
+   in Spanish and Portuguese the status line ("Analysis complete") and the visitor's Help button
+   stay in English.
+8. In the light theme the journal list keeps a dark background with dark titles, which are
+   barely readable. In Settings the word "Theme" is nearly invisible and the language list is cut
+   off.
+9. The message for texts too short to read ("Too little text to understand how you feel.") is
+   replaced at once by "Analysis complete"; a text like "12345" shows Surprise and Stunned with
+   empty bars.
+10. The same analysis shows different percentages on the main page, in the journal snapshot and
+    in the feedback dialog, and the snapshot's Current emotion can differ from the entry's.
+11. Maintenance mode hides only the page; the API keeps working.
+12. `alembic upgrade head` fails (`'Connection' object has no attribute 'dialect'`), so the
+    database has to be created with the app's own `init-db` command.
+13. robots.txt has a relative Sitemap line, and the sitemap lists only the home page.
+
+## Tech stack
+
+- Backend: Python and Flask 3.1 (an app factory with blueprints), served by gunicorn, with
+  Flask-Limiter, Flask-CORS, Flask-WTF and email-validator. Flask-Caching is set up but not used.
+- Database: PostgreSQL through psycopg 3 and psycopg_pool, with hand-written SQL and no ORM.
+  PostgreSQL is required; the SQLite fallback in the configuration does not work.
+- Emotion detection: the `detector/` package, plain Python rules and word lists for English,
+  Spanish and Portuguese, plus safety patterns for self-harm language.
+- Front end: one HTML page with plain JavaScript and CSS (`client/index.html`, `main.js`,
+  `styles.css`) and a separate admin page (`admin.html`, `admin.js`). The Inter typeface comes
+  from Google Fonts.
+- Hosting, 2025 to 2026: a Docker image (python:3.13-slim with tini and gunicorn) on Railway,
+  with a PostgreSQL database.
+- Tooling: pytest, Black, Ruff, mypy, Bandit and pip-audit in a GitHub Actions workflow. Alembic
+  migrations are present but do not run.
+
+## Architecture
+
+- `wsgi.py` builds the app with `create_app()` from the `app/` package. Production ran
+  `gunicorn wsgi:application`.
+- Blueprints in `app/blueprints/` handle the routes. Services in `app/services/` wrap the
+  detector and the lexicon tools. Repositories in `app/db/repositories/` run SQL through a
+  psycopg connection pool.
+- Sign-in uses Flask's signed session cookie; there is no session table.
+- The page and the admin page call a JSON API. Every response is either
+  `{"ok": true, "data": ...}` or `{"ok": false, "error": {"code": ..., "message": ...}}`.
+- `server.py` (started through `main.py`) is the original single-file version of the server. It
+  is kept for reference and was not what production ran. The admin page's JavaScript still
+  expects its responses, which causes known issue 3.
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describes the layers, the database tables, the
+detector's output and the security setup in more detail.
+
+### API overview
+
+| Area | Endpoints |
+| --- | --- |
+| Analysis | `POST /api/analyze` |
+| Accounts | `POST /api/auth/register`, `/login`, `/logout`, `/update-settings`, `/reset-password`, `/change-password`; `GET /api/auth/me` |
+| Journal | `GET` and `POST /api/journals` (the list takes `search`, `page` and `per_page`); `GET`, `PUT` and `DELETE /api/journals/<id>`; `POST /api/journals/<id>/pin`; `GET /api/journals/stats` and `/export` |
+| Profile | `GET` and `PUT /api/users/profile`; `PUT /api/users/email`; `DELETE /api/users/account`; `GET /api/users/stats` and `/export` |
+| Analytics | `GET /api/analytics/emotions`, `/activity` and `/insights` |
+| Feedback | `POST /api/feedback` |
+| Site | `GET /api/site-state`, `/api/health`, `/api/version`, `/robots.txt` and `/sitemap.xml` |
+| Admin | Under `/api/admin`: `login`, `logout`, `site-state`, `maintenance`, `notices`, `notices/<id>`, `feedback`, `feedback/download`, `feedback/delete`, `audit-log`, `users`, `users/<id>/disable`, `users/<id>/enable` and `stats` |
+| Lexicons (admin) | Under `/api/admin/lexicons`: the file list, `upload`, `<id>` (delete), `stats`, `lookup`, `expand`, `add-word` and `add-custom` |
+
+Example requests and responses are in [docs/api-samples/](docs/api-samples/).
+
+## Project layout
+
+- `app/`: the Flask application: blueprints, repositories, services, configuration and command
+  line commands such as `init-db`.
+- `detector/`: the emotion detection engine, its word lists and the response formatter.
+- `client/`: the web page, the admin page, styles and icons. `client/js/` and the two extra
+  stylesheets in `client/css/` are unused prototypes; the page never loads them.
+- `migrations/`: Alembic migrations, which do not run (known issue 12).
+- `tests/`: pytest tests, which need a PostgreSQL test database.
+- `docs/`: architecture notes, the screenshot gallery and API samples.
+- `tools/screenshots/`: scripts that run the app locally with fictional data and take the
+  screenshots.
+- `wsgi.py`: the entry point production used.
+- `server.py` and `main.py`: the original single-file server, kept for reference.
+- `Dockerfile`, `entrypoint.sh`, `start.sh` and `docker-compose.yml`: the container setup used
+  for hosting.
+
+## Run it locally
+
+This is the recipe used for the screenshots in December 2026. It needs Python 3.11 and a local
+PostgreSQL server, and it creates a database named `intuned_demo`. Run it from the repository
+root, and replace `/path/to/private-folder` with a folder outside the repository.
+
+```sh
+# Python environment
+python3.11 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# Local settings and random passwords, kept outside the repository
+PRIVATE=/path/to/private-folder
+mkdir -p "$PRIVATE" && chmod 700 "$PRIVATE"
+python3 tools/screenshots/make_local_env.py --out-dir "$PRIVATE"
+
+# A fresh database, with tables made by the app's own command
+# (to start over, run dropdb intuned_demo first; that deletes its data)
+createdb intuned_demo
+(set -a; . "$PRIVATE/local.env"; set +a; .venv/bin/flask --app wsgi:application init-db)
+
+# Start the app on http://127.0.0.1:5055 (Ctrl+C stops it)
+INTUNED_PRIVATE_DIR="$PRIVATE" tools/screenshots/serve_local.sh modular
 ```
 
-Error responses:
+To add the fictional demo user Emma Dawson and her journal, run this in a second terminal while
+the app is running:
 
-```json
-{
-  "ok": false,
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "Invalid email format"
-  }
-}
+```sh
+INTUNED_PRIVATE_DIR="$PRIVATE" .venv/bin/python tools/screenshots/seed_demo.py seed
 ```
 
----
+Notes:
 
-## Emotion Detection Engine
+- `make_local_env.py` writes `local.env` (the database address, development settings, a random
+  `SECRET_KEY` and the admin username `admin`) and `local-credentials.txt` (random passwords for
+  the admin, the developer switch and the demo users). Both are readable only by you and are
+  never overwritten. The admin page is at http://127.0.0.1:5055/admin.
+- `serve_local.sh` runs gunicorn with the same entry point as production, `wsgi:application`,
+  and refuses to start unless the database is `intuned_demo`.
+- Keep development settings locally. With `APP_ENV=production` the session cookie is marked
+  Secure, and signing in does not work over plain http.
+- `DATABASE_URL` must point at PostgreSQL.
+- To configure the app by hand: the Python code reads `DATABASE_URL`, `SECRET_KEY`, `APP_ENV`
+  (or `FLASK_ENV`), `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DEV_PASSWORD`, `RATELIMIT_ENABLED`,
+  `REDIS_URL`, `CORS_ORIGINS`, `SITE_URL`, `LOG_LEVEL`, `DATABASE_POOL_SIZE` and, for tests,
+  `TEST_DATABASE_URL`. The container scripts also read `PORT`, gunicorn settings such as
+  `WEB_CONCURRENCY`, `THREADS` and `TIMEOUT`, and `RUN_MIGRATIONS`. The other variables in
+  `.env.example` (such as `SESSION_LIFETIME`, `MAX_LOGIN_ATTEMPTS`, `SENTRY_DSN` and
+  `RAPIDAPI_KEY`) and the `ADMIN_PASSWORD_HASH` and `DEV_PASSWORD_HASH` variables in
+  `docker-compose.yml` are not used.
+- [tools/screenshots/README.md](tools/screenshots/README.md) explains how to take all the
+  screenshots and API samples again.
 
-The core detection engine (`detector/detector.py`, version v31-espt-meta-db) processes text input and produces a mixture vector across seven emotions:
+## Tests and code quality
 
-| Emotion | Example Intensity Labels |
-|---------|--------------------------|
-| **Anger** | Slightly irritated → Furious |
-| **Disgust** | Mildly put off → Revolted |
-| **Fear** | Slightly uneasy → Terrified |
-| **Joy** | Mildly pleased → Ecstatic |
-| **Sadness** | A bit down → Grief-stricken |
-| **Passion** | Mildly interested → Deeply passionate |
-| **Surprise** | Mildly surprised → Astonished |
+- `tests/` has 58 pytest tests: 17 for accounts, 16 for the detector, 15 for the journal, 5 for
+  feedback and 5 for the site routes. Every test needs a PostgreSQL test database
+  (`TEST_DATABASE_URL`, default `postgresql://localhost:5432/intuned_test`). The shared fixtures
+  create the tables and empty the users, journals, feedback and audit_log tables after each test,
+  so never point it at a database you want to keep.
+- The GitHub Actions workflow (`.github/workflows/ci.yml`) runs Black, Ruff, mypy, Bandit,
+  pip-audit and Safety, then `alembic upgrade head` and the tests with a 70 percent coverage
+  requirement.
+- That workflow was already failing when the project was reviewed in October 2026: on Black
+  formatting, on mypy type checks, on Bandit (it flags the `/tmp/uploads` path in
+  `app/config.py`) and on the migration step, which stops the test step from running. In that
+  review the account and journal tests also hung on a database lock taken by the fixtures'
+  cleanup.
+- A local check in December 2026 with the current releases of the tools: Black would reformat 17
+  files, Ruff reports 396 findings, and mypy reports 141 errors in 22 files.
+- The tests were not run again for the retirement. The screenshots are the most complete record
+  of how the app behaved at the end.
 
-### How It Works
+## Deployment history
 
-1. **Language Detection**: Identifies whether the input is English, Spanish, or Portuguese
-2. **Lexicon Matching**: Matches words against comprehensive emotion lexicons
-3. **Emphasis Analysis**: Accounts for ALL CAPS, punctuation patterns, and typographic cues
-4. **Mixture Calculation**: Produces weighted intensity scores (not probabilities) for each emotion
-5. **Metrics**: Computes arousal, confidence, sarcasm, and humor scores
-6. **Safety Check**: Scans for self-harm keywords and assigns a risk level
+- The repository's history starts in November 2025. The app ran on Railway in 2025 and 2026 at
+  intunedreflection.com and was retired in December 2026.
+- Railway built the `Dockerfile`: a python:3.13-slim image with tini as the first process.
+  `entrypoint.sh` checks that `DATABASE_URL` is set, that the database answers and that the app
+  imports, runs Alembic only when `RUN_MIGRATIONS=1`, and then starts gunicorn with threaded
+  workers serving `wsgi:application`. The image's health check calls `/api/health`.
+- The last change to the application was a dependency security update on 2026-10-23 (Flask,
+  gunicorn, python-dotenv and Flask-CORS).
+- On 2026-12-18, shortly before it went offline, the live site served the same front-end files
+  as this repository and answered with the production settings (HSTS and rate-limit headers).
+  Its answers for a few public addresses are saved in `docs/api-samples/live-*`.
 
-### External Lexicon Expansion
+## Security notes
 
-The engine can dynamically expand its vocabulary using:
-- **Urban Dictionary API** — modern slang and colloquial terms (English)
-- **Free Dictionary API** — standard definitions for English, Spanish, and Portuguese
+This describes the code as it was at retirement, for the record. The app is no longer online.
 
----
+What the code does:
 
-## Development
+- Passwords are stored as Werkzeug password hashes.
+- Sign-in uses Flask's signed session cookie, `intuned_session`: HttpOnly, SameSite=Lax, Secure
+  in staging and production, and valid for 7 days.
+- After five wrong passwords an account is locked for 15 minutes from the last failed attempt.
+- Every response has a Content-Security-Policy and the headers X-Content-Type-Options: nosniff,
+  X-Frame-Options: DENY, X-XSS-Protection and Referrer-Policy. Production adds
+  Strict-Transport-Security.
+- Values are passed to SQL as parameters.
+- Sign-ins, failed sign-ins, account and journal changes and admin actions are written to an
+  audit log with the client address and a request ID.
+- In staging and production the logs are JSON, with passwords, tokens and secrets redacted.
+- Feedback is stored without any link to an account, and the detector makes no network calls.
 
-### Server Architecture
+Weak points, known at retirement:
 
-This project uses the modular blueprint approach with `wsgi:application` as the entry point.
-
-```bash
-# Development
-flask --app wsgi:application run --debug
-
-# Production
-gunicorn wsgi:application --bind 0.0.0.0:8000
-```
-
-### Running Tests
-
-```bash
-make test          # Run all tests
-make test-cov      # Run with coverage
-make test-fast     # Run in parallel
-```
-
-### Code Quality
-
-```bash
-make format        # Format code (Black + Ruff)
-make lint          # Run linter (Ruff)
-make typecheck     # Type checking (mypy)
-make security      # Security scan (Bandit)
-make check         # All checks at once
-```
-
-### Database Migrations
-
-```bash
-make migrate       # Apply migrations
-make migrate-new   # Create a new migration
-make db-reset      # Reset database (DESTRUCTIVE)
-```
-
----
-
-## Deployment
-
-In-Tuned is deployed on [Railway](https://railway.app) at [https://intunedreflection.com](https://intunedreflection.com).
-
-### Production Checklist
-
-- [ ] Set `FLASK_ENV=production`
-- [ ] Generate a strong `SECRET_KEY` (32+ random characters)
-- [ ] Create secure admin password hashes
-- [ ] Enable HTTPS with valid certificates
-- [ ] Configure a reverse proxy (nginx) if not using a PaaS
-- [ ] Set up database backups
-- [ ] Configure log aggregation
-- [ ] Enable monitoring and alerting
-
-### Using Gunicorn
-
-```bash
-gunicorn wsgi:application \
-    --bind 0.0.0.0:8000 \
-    --workers 4 \
-    --threads 2 \
-    --timeout 120 \
-    --access-logfile - \
-    --error-logfile -
-```
-
-### Using Docker
-
-```bash
-# Build production image
-docker build -t intuned:latest .
-
-# Run container
-docker run -d \
-    --name intuned \
-    -p 8000:8000 \
-    --env-file .env \
-    intuned:latest
-```
-
----
-
-## Security
-
-- **Password Hashing**: Werkzeug Security (generate_password_hash / check_password_hash)
-- **CSRF Protection**: Tokens on all state-changing endpoints
-- **Rate Limiting**: Configurable per-endpoint limits (e.g., 5 logins/min, 30 analyses/min)
-- **Session Security**: HttpOnly, SameSite=Lax cookies with configurable timeout
-- **Account Lockout**: Automatic lockout after repeated failed login attempts
-- **Input Validation**: Strict schemas on all user input
-- **SQL Injection Prevention**: Parameterized queries throughout
-- **XSS Prevention**: Output encoding and Content Security Policy headers
-- **Security Headers**: CSP, HSTS, X-Frame-Options, X-Content-Type-Options
-- **Audit Logging**: All sensitive operations are tracked
-
-### Reporting Vulnerabilities
-
-Please report security issues privately to the maintainers.
-
----
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing`)
-3. Make your changes
-4. Run tests and linting (`make check`)
-5. Commit with clear messages
-6. Push to your fork
-7. Open a Pull Request
-
----
+- Password reset asks only for the account's email, first name and last name. Anyone who knew
+  those three facts could set a new password.
+- The admin and developer passwords are plain values in the server's environment, compared as
+  plain text. The `create-admin` and `create-dev-password` commands print hashes that nothing
+  reads.
+- The API is exempt from CSRF tokens. It relies on the SameSite=Lax cookie and JSON requests.
+- The per-route rate limits in the code never take effect. Only Flask-Limiter's default applies:
+  200 requests per day and 50 per hour for each route and client address, when rate limiting is
+  on, as it is in staging and production.
+- The Content-Security-Policy allows inline scripts (`'unsafe-inline'`).
+- Maintenance mode hides only the page; the API stays open.
+- The configuration has a built-in fallback `SECRET_KEY`. The check that rejects it in production
+  is never called, and the start-up script only warns when `SECRET_KEY` is missing.
+- The dependencies were last updated on 2026-10-23 and are no longer maintained.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+The LICENSE file contains the text of the Apache License 2.0, but its copyright line still has
+the template placeholders ("[yyyy] [name of copyright owner]"). `pyproject.toml` says MIT, and
+so did earlier versions of this README. The two have not been reconciled.
 
----
+## Credits
 
-## Acknowledgments
-
-- [Flask](https://flask.palletsprojects.com/) framework and extensions
-- [PostgreSQL](https://www.postgresql.org/) database
-- [Railway](https://railway.app/) for hosting
-- The emotion detection research community
+- Flask, Werkzeug, Flask-Limiter, Flask-CORS, Flask-WTF and Flask-Caching
+- PostgreSQL and psycopg
+- gunicorn
+- Railway, which hosted the app from 2025 to 2026
+- The Inter typeface, through Google Fonts
+- Urban Dictionary and the Free Dictionary API, used by the admin word lookup tools
+- The crisis services the app pointed people to: the 988 Suicide and Crisis Lifeline, CVV in
+  Brazil, Línea de la Vida in Mexico, SOS Voz Amiga in Portugal and the 024 line in Spain
