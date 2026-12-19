@@ -280,8 +280,10 @@ Output format (`data` of `POST /api/analyze`, shortened; a full example is in
 ```
 
 The page opens the crisis dialog whenever `risk.level` is not `"none"`. Journal entries get
-their warning flag (`has_self_harm_flag`) from a separate keyword check when they are saved or
-edited.
+their warning flag (`has_self_harm_flag`) from a separate keyword check
+(`detect_self_harm_flag`): when an entry is saved, of its original text and its note; when the
+note is edited, of the new note only, so an edit can clear the flag (known issue 15 in the
+README).
 
 ## Database Schema
 

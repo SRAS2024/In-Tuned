@@ -83,7 +83,9 @@ taken just before the site went offline. The code still runs on a local computer
 | Portugal | +351 213 544 545 (SOS Voz Amiga) | 112 |
 | Spain | 024 | 112 |
 
-- Any other region gets the United States numbers.
+- A browser set to a country that is not in the table is matched by its language instead:
+  Spanish gets Spain's numbers, Portuguese gets Brazil's, French gets Canada's, and every other
+  language gets the United States numbers.
 - A journal entry saved from such a text gets a warning icon, and its warning button opens the
   crisis dialog again (see [Known issues](#known-issues)).
 
@@ -95,17 +97,21 @@ taken just before the site went offline. The code still runs on a local computer
 - Sign in with email or username. After five wrong passwords the account is locked for 15
   minutes from the last failed attempt.
 - Forgot password: enter the account's email, first name and last name, then choose a new
-  password. No email is sent.
+  password. No email is sent. The three details are checked only when the new password is sent;
+  if they match no account, the second step shows "User not found with provided details".
 - Settings, for signed-in users: dark or light theme and interface language, saved to the
-  account, and account deletion (password plus two confirmation boxes). Visitors who are not
-  signed in follow the light or dark setting of their device.
+  account, and account deletion (password plus two confirmation boxes; a wrong password shows
+  "Password is incorrect"). The account can store only English, Spanish or Portuguese as its
+  language (known issue 14). Visitors who are not signed in follow the light or dark setting of
+  their device.
 - An administrator could disable an account through the API; a disabled account cannot sign in.
 
 ### Journal
 
-- After an analysis, signed-in users get a "+" button that saves it as a journal entry: the
-  original text, a snapshot of the analysis and a note of their own. Entries are titled "Journal
-  entry" with the date and time.
+- Signed-in users have a "+" button next to ANALYZE that saves the latest analysis as a journal
+  entry: the original text, a snapshot of the analysis and a note of their own. Entries are
+  titled "Journal entry" with the date and time. Pressed before any analysis, the button only
+  shows "Run an analysis before adding to journal."
 - The journal lists pinned entries first, then all entries, newest first. The page shows only
   the first 20 entries in that order.
 - Opening an entry shows the Dominant and Current emotion, the Barnhart rating, the original
@@ -127,8 +133,10 @@ taken just before the site went offline. The code still runs on a local computer
 - The language menu offers 12 interface languages: English, Spanish, Portuguese, French, German,
   Italian, Japanese, Korean, Chinese, Arabic (laid out right to left), Hindi and Russian. A first
   visit picks one from the browser's language.
-- Only the header, the analyzer, the About dialog and the crisis dialog are translated. Sign-in,
-  journal, settings, feedback and the admin page stay in English.
+- Translated are the header, the analyzer and its results, the footer, the About and crisis
+  dialogs, the maintenance page, and in the journal only the "New journal entry" dialog, the Pin
+  and Unpin items and the default entry title. Sign-in, the rest of the journal, settings,
+  feedback and the admin page stay in English.
 - Analysis works only while the interface is English, Spanish or Portuguese; the result labels
   then appear in that language.
 
@@ -159,7 +167,7 @@ taken just before the site went offline. The code still runs on a local computer
 ## Walkthrough
 
 These pictures follow one visit from the first analysis to the admin page. Every person and text
-in them is fictional. All 108 screens are in [the screenshot gallery](docs/SCREENSHOTS.md).
+in them is fictional. All 112 screens are in [the screenshot gallery](docs/SCREENSHOTS.md).
 
 ### 1. Analyze a text
 
@@ -258,7 +266,7 @@ as empty and the count shows 0 although four feedback entries existed (see
 
 ## All screenshots
 
-[docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) has all 108 pictures in ten groups (live site,
+[docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) has all 112 pictures in ten groups (live site,
 analyzer, safety, journal, accounts, settings, languages, feedback, site states and admin), each
 with a caption that describes what is on screen. [docs/api-samples/](docs/api-samples/) holds
 example API responses, including features that have no screen (journal search and export,
@@ -287,9 +295,9 @@ These are the problems in the app as it was deployed at retirement. They will no
    or Portuguese. Because a first visit takes the interface language from the browser, a
    visitor whose browser was set to French, German or another of those languages could not
    analyze anything until switching to English, Spanish or Portuguese.
-7. Translation is partial: dialogs other than About and the crisis dialog stay in English, and
-   in Spanish and Portuguese the status line ("Analysis complete") and the visitor's Help button
-   stay in English.
+7. Translation is partial: the sign-in, settings, feedback and journal dialogs stay in English
+   (apart from the "New journal entry" dialog), and in Spanish and Portuguese the status line
+   ("Analysis complete") and the visitor's Help button stay in English.
 8. In the light theme the journal list keeps a dark background with dark titles, which are
    barely readable. In Settings the word "Theme" is nearly invisible and the language list is cut
    off.
@@ -302,6 +310,12 @@ These are the problems in the app as it was deployed at retirement. They will no
 12. `alembic upgrade head` fails (`'Connection' object has no attribute 'dialect'`), so the
     database has to be created with the app's own `init-db` command.
 13. robots.txt has a relative Sitemap line, and the sitemap lists only the home page.
+14. In Settings, a theme or language picked in the dialog applies to the page at once, and
+    Cancel does not undo it. Picking a language other than English, Spanish or Portuguese
+    switches the page, but SAVE then fails with "Validation failed" and nothing is stored.
+15. Editing the note of a journal entry checks only the new note for self-harm language. An
+    entry that was flagged because of its original text loses its warning icon as soon as its
+    note is edited.
 
 ## Tech stack
 
@@ -366,8 +380,9 @@ Example requests and responses are in [docs/api-samples/](docs/api-samples/).
   screenshots.
 - `wsgi.py`: the entry point production used.
 - `server.py` and `main.py`: the original single-file server, kept for reference.
-- `Dockerfile`, `entrypoint.sh`, `start.sh` and `docker-compose.yml`: the container setup used
-  for hosting.
+- `Dockerfile` and `entrypoint.sh`: the container used for hosting. `docker-compose.yml` runs the
+  same container locally with PostgreSQL and Redis. `start.sh` is an older start script that the
+  container does not use.
 
 ## Run it locally
 

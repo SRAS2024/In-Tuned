@@ -114,8 +114,17 @@ node tools/screenshots/optimize-png.mjs docs/screenshots/*.png
 `AttributeError`), which is why step 3 uses the app's own `init-db` command.
 
 The `local` run is the groups `guest`, `accounts`, `emma`, `feedback` and `admin`, in that
-order. A single group can be named instead (`node tools/screenshots/capture.mjs emma`), but
-the groups depend on each other's data, so a group that fails should be redone from step 3.
+order, and takes 105 pictures; `legacy` takes 3 more and `live` took the other 4, for 112 in
+all. A single group can be named instead (`node tools/screenshots/capture.mjs emma`), but the
+groups depend on each other's data, so a group that fails should be redone from step 3.
+
+The page loads its Inter font from Google Fonts. If the font arrives late, a picture can show
+the browser's default font instead; when that happens, take the pictures again. The run itself
+needs nothing else from the internet.
+
+Pictures taken again are identical to the ones in the repository except for dates and times
+on screen (a new journal entry, feedback, notices and lexicon files) and tiny differences in
+font smoothing.
 
 ## The live site pictures
 
@@ -165,3 +174,5 @@ documentation is accurate.
 - The deployed admin page was written for the original server's responses, so with the
   deployed server its notice, lexicon and feedback lists stay empty, errors read
   "[object Object]", and the maintenance switch shows the wrong state after a reload.
+- Settings offers twelve languages, but the account can store only English, Spanish or
+  Portuguese, so saving French fails with "Validation failed".

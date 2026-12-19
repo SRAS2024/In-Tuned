@@ -709,6 +709,29 @@ async function groupAccounts() {
   await closeAll(ctx);
   runPython(['clear-lockout', '--email', MARCUS.email]);
 
+  // Password reset with details that match no account. Step 1 accepts any details; the
+  // server checks them only when the new password is sent in step 2. Nothing changes.
+  const resetCtx = await newContext();
+  const resetPage = await open(resetCtx, '/');
+  await resetPage.click('#loginBtn');
+  await waitShown(resetPage, '#authOverlayLogin.show');
+  await resetPage.click('#openForgotFromLogin');
+  await waitShown(resetPage, '#authOverlayForgot.show');
+  await resetPage.fill('#forgotEmail', MARCUS.email);
+  await resetPage.fill('#forgotFirstName', MARCUS.first);
+  await resetPage.fill('#forgotLastName', 'Brian');
+  await resetPage.click('#forgotContinue');
+  await waitShown(resetPage, '#forgotStepReset');
+  const unusedPassword = wrongPassword();
+  await resetPage.fill('#forgotNewPassword', unusedPassword);
+  await resetPage.fill('#forgotConfirmPassword', unusedPassword);
+  await resetPage.click('#submitForgot');
+  await waitShown(resetPage, '#forgotError:not(.hidden)');
+  await snap(resetPage, '04-accounts-15-reset-no-match.png', 'Password reset with details that match no account', {
+    note: 'The last name was typed as "Brian" instead of "Bryan". No password was changed.',
+  });
+  await closeAll(resetCtx);
+
   const mobile = await newContext({ viewport: 'mobile' });
   const mobilePage = await open(mobile, '/');
   await mobilePage.click('#loginBtn');
@@ -721,6 +744,11 @@ async function groupEmma() {
   const ctx = await newContext();
   const page = await open(ctx, '/');
   await signInUi(page, EMMA.email, CREDS.EMMA_PASSWORD, 'Emma');
+  // The "+" button shows as soon as a user is signed in; before any analysis it only
+  // writes a status message.
+  await page.click('#addJournalButton');
+  await page.waitForFunction(() => /Run an analysis before adding/.test(document.getElementById('status').textContent));
+  await snap(page, '03-journal-14-needs-analysis.png', 'Journal button pressed before any analysis');
   await analyze(page, TEXT.joyLong);
   await snap(page, '01-analyzer-28-signed-in-result.png', 'Signed-in analysis with journal and feedback buttons');
 
@@ -852,8 +880,31 @@ async function groupEmma() {
   await page.check('#deleteConfirmSure');
   await page.waitForFunction(() => !document.getElementById('confirmDeleteAccount').disabled);
   await snap(page, '05-settings-05-delete-ready.png', 'Delete-account button enabled',
-    { note: 'Cancelled right after the screenshot; the account was not deleted.' });
+    { note: 'Cancelled right after the screenshots; the account was not deleted.' });
+  // The same dialog with a wrong password: the server refuses and nothing is deleted.
+  const notEmmasPassword = wrongPassword();
+  await page.fill('#deleteAccountPassword', notEmmasPassword);
+  if ((await page.inputValue('#deleteAccountPassword')) !== notEmmasPassword) {
+    throw new Error('the delete-account password field was not replaced');
+  }
+  await page.waitForFunction(() => !document.getElementById('confirmDeleteAccount').disabled);
+  await page.click('#confirmDeleteAccount');
+  await waitShown(page, '#deleteAccountError:not(.hidden)');
+  await snap(page, '05-settings-06-delete-wrong-password.png', 'Delete account refused: wrong password',
+    { note: 'A random wrong password was entered; the account was not deleted.' });
   await page.click('#cancelDeleteAccount');
+  await page.locator('#deleteAccountOverlay').waitFor({ state: 'hidden' });
+
+  // Known issue: an account can only store English, Spanish or Portuguese.
+  await openAccountMenuItem(page, 'settings');
+  await waitShown(page, '#accountSettingsOverlay.show');
+  await page.click('#accountLangToggle');
+  await waitShown(page, '#accountLangMenu.open');
+  await page.click('#accountLangMenu .langOption[data-locale="fr"]');
+  await page.click('#saveAccountSettings');
+  await waitShown(page, '#accountSettingsError:not(.hidden)');
+  await snap(page, '05-settings-07-language-not-saved.png', 'Known issue: French cannot be saved to the account',
+    { note: 'The page switched to French as soon as French was picked; the save was refused and nothing was stored.' });
   await closeAll(ctx);
 
   const mobile = await newContext({ viewport: 'mobile' });
@@ -966,7 +1017,7 @@ async function groupAdmin() {
   const second = await newContext();
   const secondPage = await open(second, '/admin');
   await adminSignIn(secondPage, CREDS.ADMIN_PASSWORD);
-  await snap(secondPage, '09-admin-11-reload-state.png', 'Known issue: switch state after reload', {
+  await snap(secondPage, '09-admin-12-reload-state.png', 'Known issue: switch state after reload', {
     note: 'A second admin page opened while maintenance was on (equivalent to reloading /admin and signing in again).',
   });
   await closeAll(second);
@@ -1008,14 +1059,14 @@ async function groupAdmin() {
   if (!uploaded.ok()) throw new Error(`lexicon upload answered ${uploaded.status()}`);
   await settle(page, 300);
   const listText = (await page.locator('#lexicon-file-list').innerText()).trim();
-  await snap(page, '09-admin-09b-lexicon-after-upload.png', 'Known issue: uploaded lexicon not listed', {
+  await snap(page, '09-admin-10-lexicon-after-upload.png', 'Known issue: uploaded lexicon not listed', {
     element: lexiconPanel,
     note: `The upload answered HTTP ${uploaded.status()}, but the list still reads "${listText}".`,
   });
 
   await page.click('#view-feedback-button'); // never the Download button: it deletes all feedback
   await waitShown(page, '#feedback-view-modal.show');
-  await snap(page, '09-admin-10-feedback-viewer-empty.png', 'Known issue: empty feedback viewer');
+  await snap(page, '09-admin-11-feedback-viewer-empty.png', 'Known issue: empty feedback viewer');
   await page.click('#close-feedback-view');
 
   // Disabling an account exists only in the API; use the admin's own session.
@@ -1053,12 +1104,12 @@ async function phaseLegacy() {
   await adminSignIn(page, CREDS.ADMIN_PASSWORD);
   await settle(page, 800);
   const note = 'Captured from the original single-file server (server.py), which the admin page was written for; not the deployed app.';
-  await snap(page, '09-admin-12-legacy-dashboard.png', 'Admin dashboard as designed (original server)', { fullPage: true, note });
+  await snap(page, '09-admin-13-legacy-dashboard.png', 'Admin dashboard as designed (original server)', { fullPage: true, note });
   await page.click('#view-feedback-button'); // never the Download button: it deletes all feedback
   await waitShown(page, '#feedback-view-modal.show');
-  await snap(page, '09-admin-13-legacy-feedback-document.png', 'Feedback Document viewer (original server)', { note });
+  await snap(page, '09-admin-14-legacy-feedback-document.png', 'Feedback Document viewer (original server)', { note });
   await page.click('#close-feedback-view');
-  await snap(page, '09-admin-14-legacy-notices.png', 'Notices panel close-up (original server)', {
+  await snap(page, '09-admin-15-legacy-notices.png', 'Notices panel close-up (original server)', {
     element: 'section.adminPanel:has(#notice-list)', note,
   });
   await closeAll(ctx);

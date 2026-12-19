@@ -1,7 +1,7 @@
 # In-Tuned screenshots
 
 This page shows every screen of In-Tuned as it was when it was retired in December 2026:
-108 pictures in ten groups. Each picture has a caption that says what is on screen, so the
+112 pictures in ten groups. Each picture has a caption that says what is on screen, so the
 page also reads completely without the pictures.
 
 ## About these pictures
@@ -34,17 +34,18 @@ page also reads completely without the pictures.
 - [Live site](#live-site): 4 pictures
 - [Analyzer](#analyzer): 28 pictures
 - [Safety](#safety): 10 pictures
-- [Journal](#journal): 13 pictures
-- [Accounts](#accounts): 14 pictures
-- [Settings](#settings): 5 pictures
+- [Journal](#journal): 14 pictures
+- [Accounts](#accounts): 15 pictures
+- [Settings](#settings): 7 pictures
 - [Languages](#languages): 6 pictures
 - [Feedback](#feedback): 6 pictures
 - [Site states](#site-states): 7 pictures
 - [Admin](#admin): 15 pictures
+- [Messages without a picture](#messages-without-a-picture): small states described in text only
 
 ## Live site
 
-The production site on 2026-12-18, a few days before it was taken offline.
+The production site on 2026-12-18, shortly before it was taken offline.
 
 ### Live home page (desktop)
 
@@ -255,8 +256,9 @@ until the counter reads 250/250 words. Further words could not be typed.
 
 ![Analyzer showing the message No internet connection](screenshots/01-analyzer-21-offline.png)
 
-ANALYZE pressed while the browser was offline. The status line shows "No internet connection.
-Please check your network." in red, and the results stay empty.
+The browser's network was switched off with an empty text box; nothing was typed or pressed.
+The page noticed at once: the status line shows "No internet connection. Please check your
+network." in red, and the results stay empty.
 
 ### Very short text (desktop)
 
@@ -535,6 +537,14 @@ Emma's account set to the light theme. The Journal dialog is white, but the entr
 dark navy panel. Known issue: the entry titles turn dark too, so on the dark panel they are
 barely readable.
 
+### Journal button before any analysis (desktop)
+
+![Signed-in home page with an empty text box and the status Run an analysis before adding to journal](screenshots/03-journal-14-needs-analysis.png)
+
+Emma has just signed in and nothing has been analyzed yet. The "+" button is already shown next
+to ANALYZE; pressing it opens nothing and only sets the status line to "Run an analysis before
+adding to journal." The text box and the results are empty.
+
 ## Accounts
 
 These pictures use the second demo user, Marcus Bryan, unless a caption says otherwise.
@@ -647,6 +657,16 @@ marcus.bryan@example.com after an administrator disabled the account. The messag
 entries to keep them at the top of your list." Disabling an account was only possible through
 the admin API; there is no screen for it.
 
+### Password reset with details that match no account (desktop)
+
+![Reset password dialog showing User not found with provided details above empty password fields](screenshots/04-accounts-15-reset-no-match.png)
+
+Forgot password again for marcus.bryan@example.com, but with the last name typed as "Brian"
+instead of "Bryan". The first step accepted it, because it only checks that all three fields are
+filled. After a new password was entered twice and RESET PASSWORD pressed, the second step shows
+"User not found with provided details" under the "Reset password" heading, and both password
+fields are empty again. No password was changed.
+
 ## Settings
 
 Account settings for a signed-in user, here Emma.
@@ -665,8 +685,8 @@ text on the dark track and nearly invisible.
 ![Settings dialog with the language list open and cut off after Français](screenshots/05-settings-02-language-menu.png)
 
 The LANGUAGE list open with English (selected), Español, Português and Français visible. Known
-issue: the list is cut off by the bottom edge of the dialog. The account itself can store
-English, Spanish or Portuguese.
+issue: the list is cut off by the bottom edge of the dialog. The account itself can store only
+English, Spanish or Portuguese; see "Language that cannot be saved" below.
 
 ### Light theme saved (desktop)
 
@@ -691,7 +711,25 @@ DELETE ACCOUNT button.
 ![Delete account dialog with the password entered and both boxes checked](screenshots/05-settings-05-delete-ready.png)
 
 The password entered (masked) and both boxes checked. DELETE ACCOUNT is now bright red and can
-be pressed. Cancel was pressed instead; nothing was deleted.
+be pressed. It was never pressed with the right password; nothing was deleted.
+
+### Wrong password when deleting (desktop)
+
+![Delete account dialog showing Password is incorrect, with both boxes checked](screenshots/05-settings-06-delete-wrong-password.png)
+
+The same dialog after a wrong password (masked) was entered and DELETE ACCOUNT pressed. The
+message "Password is incorrect" appears under the two checked boxes, and the account is kept.
+Cancel was pressed after this picture.
+
+### Language that cannot be saved (desktop)
+
+![Settings dialog over a page in French, with the language set to FR and the message Validation failed](screenshots/05-settings-07-language-not-saved.png)
+
+Known issue: Français was picked in Settings and SAVE pressed. The page behind switched to French
+as soon as French was picked ("Détecteur d'émotions", "ANALYSER", "MÉLANGE PRINCIPAL"), while the
+dialog itself stays in English. The LANGUAGE box shows FR, and the dialog shows "Validation
+failed": the account can store only English, Spanish or Portuguese, so nothing was saved. The
+result behind the dialog still reads Joy and Very happy in English.
 
 ## Languages
 
@@ -751,8 +789,9 @@ accepts English, Spanish or Portuguese as the interface language for an analysis
 
 The Spanish interface from "Spanish interface" with the Log in dialog open. Known issue: the
 dialog is entirely in English ("Log in", "Email or username", "Create account", "Forgot
-password", "Cancel", "LOG IN"). Only the header, the analyzer, the About dialog and the crisis
-dialog are translated.
+password", "Cancel", "LOG IN"). Only the header, the analyzer and its results, the footer, the
+About and crisis dialogs, the maintenance page and a few journal items (the "New journal entry"
+dialog, Pin and Unpin, and the default entry title) are translated.
 
 ## Feedback
 
@@ -960,14 +999,14 @@ only stored.
 
 ### After the upload (desktop, panel close-up)
 
-![Lexicons panel after the upload, still saying No lexicon files uploaded yet](screenshots/09-admin-09b-lexicon-after-upload.png)
+![Lexicons panel after the upload, still saying No lexicon files uploaded yet](screenshots/09-admin-10-lexicon-after-upload.png)
 
 The same panel after UPLOAD LEXICON. The server accepted the file (HTTP 201) and the file
 chooser was reset. Known issue: the list still says "No lexicon files uploaded yet."
 
 ### Feedback viewer (desktop)
 
-![Feedback Document dialog saying No feedback entries yet](screenshots/09-admin-10-feedback-viewer-empty.png)
+![Feedback Document dialog saying No feedback entries yet](screenshots/09-admin-11-feedback-viewer-empty.png)
 
 View Feedback opens a "Feedback Document" dialog with a Close button and a DOWNLOAD DOCUMENT
 button. Known issue: it says "No feedback entries yet." although four existed. Downloading the
@@ -975,7 +1014,7 @@ document deletes all stored feedback, so it was never pressed.
 
 ### Page reloaded during maintenance (desktop)
 
-![Admin dashboard after a reload showing Online and the default message while maintenance was on](screenshots/09-admin-11-reload-state.png)
+![Admin dashboard after a reload showing Online and the default message while maintenance was on](screenshots/09-admin-12-reload-state.png)
 
 A fresh admin page opened while maintenance was on. Known issue: it shows the status "Online" and
 the default message, so the page misreports the real state. Maintenance was turned off after this
@@ -983,7 +1022,7 @@ picture.
 
 ### Original server: dashboard (desktop)
 
-![Admin dashboard from the original server with two notices, one lexicon file and four feedback entries](screenshots/09-admin-12-legacy-dashboard.png)
+![Admin dashboard from the original server with two notices, one lexicon file and four feedback entries](screenshots/09-admin-13-legacy-dashboard.png)
 
 The same admin page served by the original single-file server, `server.py` (whole page, taller
 than the window). This is how the page was designed to look. Developer updates: status "Online"
@@ -996,7 +1035,7 @@ PM) with a Delete button. Feedback shows "Total feedback entries: 4".
 
 ### Original server: feedback document (desktop)
 
-![Feedback Document from the original server with two feedback entries](screenshots/09-admin-13-legacy-feedback-document.png)
+![Feedback Document from the original server showing the first two of four feedback entries](screenshots/09-admin-14-legacy-feedback-document.png)
 
 View Feedback on the original server. Entry #1 (12/18/2026, 5:39:02 PM): ENTRY TEXT "Estoy muy
 enojada porque cancelaron mi vuelo otra vez y nadie nos dio explicaciones."; ANALYSIS "Dominant:
@@ -1007,8 +1046,36 @@ dialog has Close and DOWNLOAD DOCUMENT buttons.
 
 ### Original server: notices (desktop, panel close-up)
 
-![Notices panel from the original server with one active and one inactive notice](screenshots/09-admin-14-legacy-notices.png)
+![Notices panel from the original server with one active and one inactive notice](screenshots/09-admin-15-legacy-notices.png)
 
 A close-up of the Notices panel on the original server. The pin notice is marked ACTIVE with a
 Deactivate button, and the Saturday upgrades notice is marked INACTIVE with an Activate button,
 each with its date and time.
+
+## Messages without a picture
+
+A few small states were not photographed. They are listed here so the record is complete.
+
+- Log in with an empty field: "Email or username and password are required."
+- Create account with an empty field: "All fields are required."
+- Forgot password with an empty field: "All fields are required." If the two new passwords
+  differ: "Passwords do not match."
+- Delete account done: the dialog closes and the header goes back to the signed-out buttons
+  (help, gear and Log in), as in "Signed out". No message is shown.
+- Network failure during an analysis, in Chrome: the status line shows "Connection issue.
+  Retrying (1/2)...", then "(2/2)", and finally the browser's own message, "Failed to fetch", in
+  red. Other browsers word that message differently, and then the page does not retry. When the
+  network comes back, the status line shows "Connection restored".
+- "Too many words (n/250). Please shorten your text." exists in the code but is hard to reach,
+  because typing stops at 250 words (see "Word limit reached").
+- With rate limiting on, as in production, the server answers "Too many requests. Please try
+  again later." after 50 requests in an hour from one address to one route.
+- Admin page: ADD NOTICE with an empty box shows "Notice text is required."; UPLOAD LEXICON
+  without a file shows "Language and file are required."; CONFIRM with an empty developer
+  password shows "Developer password is required."; Logout returns to the sign-in card shown in
+  "Admin sign-in".
+- Admin page, original server only: a lexicon file's Delete button first asks "Delete this
+  lexicon file?" in a browser confirmation box. With the deployed app the list stays empty, so
+  the button never appears.
+- Admin page: DOWNLOAD and DOWNLOAD DOCUMENT were never pressed, because downloading deletes all
+  stored feedback (known issue 5 in the README).
